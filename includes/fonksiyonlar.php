@@ -104,6 +104,81 @@ function mahalle_secenekleri($secili_id = '')
     return $html . '</optgroup>';
 }
 
+// ---------- Sayfalama ----------
+
+// Bulunulan sayfayı ve LIMIT/OFFSET değerlerini hesaplar
+function sayfalama($toplam, $sayfa_basina = 10)
+{
+    $toplam_sayfa = max(1, (int) ceil($toplam / $sayfa_basina));
+    $sayfa = (int) ($_GET['sayfa'] ?? 1);
+    if ($sayfa < 1) $sayfa = 1;
+    if ($sayfa > $toplam_sayfa) $sayfa = $toplam_sayfa;
+
+    return [
+        'sayfa' => $sayfa,
+        'toplam_sayfa' => $toplam_sayfa,
+        'limit' => $sayfa_basina,
+        'offset' => ($sayfa - 1) * $sayfa_basina,
+    ];
+}
+
+// Sayfa bağlantılarını yazar, filtreler bağlantıda korunur
+function sayfa_linkleri($s)
+{
+    if ($s['toplam_sayfa'] <= 1) {
+        return;
+    }
+    echo '<nav class="sayfalama">';
+    for ($i = 1; $i <= $s['toplam_sayfa']; $i++) {
+        $parametreler = $_GET;
+        $parametreler['sayfa'] = $i;
+        $adres = '?' . http_build_query($parametreler);
+        if ($i == $s['sayfa']) {
+            echo '<span class="aktif">' . $i . '</span>';
+        } else {
+            echo '<a href="' . e($adres) . '">' . $i . '</a>';
+        }
+    }
+    echo '</nav>';
+}
+
+// ---------- Konum ----------
+
+// İş kuralı 1: koordinat Manisa sınırları içinde mi?
+function manisa_icinde_mi($enlem, $boylam)
+{
+    return $enlem >= 38.30 && $enlem <= 38.90 && $boylam >= 27.10 && $boylam <= 27.80;
+}
+
+// İki nokta arasındaki mesafe (metre), Haversine formülü
+function mesafe_metre($enlem1, $boylam1, $enlem2, $boylam2)
+{
+    $dunya_yaricapi = 6371000;
+    $enlem_farki = deg2rad($enlem2 - $enlem1);
+    $boylam_farki = deg2rad($boylam2 - $boylam1);
+
+    $a = sin($enlem_farki / 2) * sin($enlem_farki / 2)
+        + cos(deg2rad($enlem1)) * cos(deg2rad($enlem2)) * sin($boylam_farki / 2) * sin($boylam_farki / 2);
+    $c = 2 * atan2(sqrt($a), sqrt(1 - $a));
+    return $dunya_yaricapi * $c;
+}
+
+// İş kuralı 2: 150 m içinde aynı kategoride açık ihbar varsa onu döndürür
+function yakindaki_acik_ihbar($kategori_id, $enlem, $boylam, $haric_id = 0)
+{
+    $acik_ihbarlar = satirlar_getir(
+        "SELECT id, takip_no, baslik, enlem, boylam FROM ihbarlar
+         WHERE kategori_id = ? AND id <> ? AND durum NOT IN ('Çözüldü', 'İptal')",
+        [$kategori_id, $haric_id]
+    );
+    foreach ($acik_ihbarlar as $ihbar) {
+        if (mesafe_metre($enlem, $boylam, $ihbar['enlem'], $ihbar['boylam']) <= 150) {
+            return $ihbar;
+        }
+    }
+    return null;
+}
+
 // ---------- Oturum ----------
 
 function giris_yapmis_mi()
@@ -160,25 +235,35 @@ function rol_menusu($rol)
             'panel' => ['panel.php', 'Panelim'],
             'olustur' => ['ihbar_olustur.php', 'İhbar Oluştur'],
             'ihbarlarim' => ['ihbarlarim.php', 'İhbarlarım'],
+            'tum' => ['tum_ihbarlar.php', 'Tüm İhbarlar'],
             'sorgula' => ['ihbar_sorgula.php', 'İhbar Sorgula'],
             'yardim' => ['yardim.php', 'Yardım'],
         ],
         'operator' => [
             'panel' => ['panel.php', 'Panel'],
             'ihbarlar' => ['ihbarlar.php', 'İhbarlar'],
+            'harita' => ['harita.php', 'Harita'],
             'sorgula' => ['ihbar_sorgula.php', 'İhbar Sorgula'],
             'yardim' => ['yardim.php', 'Yardım'],
         ],
         'saha' => [
             'panel' => ['panel.php', 'İş Emirlerim'],
+            'harita' => ['harita.php', 'Harita'],
             'sorgula' => ['ihbar_sorgula.php', 'İhbar Sorgula'],
             'yardim' => ['yardim.php', 'Yardım'],
         ],
         'admin' => [
             'panel' => ['panel.php', 'Panel'],
             'ihbarlar' => ['ihbarlar.php', 'İhbarlar'],
+            'harita' => ['harita.php', 'Harita'],
             'kullanicilar' => ['kullanicilar.php', 'Kullanıcılar'],
+            'mesajlar' => ['mesajlar.php', 'Mesajlar'],
         ],
     ];
     return $menuler[$rol] ?? [];
+}
+
+function okunmamis_mesaj_sayisi()
+{
+    return (int) deger_getir("SELECT COUNT(*) FROM iletisim_mesajlari WHERE okundu = 0");
 }

@@ -17,7 +17,7 @@ $son_ihbarlarim = satirlar_getir(
 );
 
 $mahalledekiler = satirlar_getir(
-    "SELECT i.takip_no, i.baslik, i.durum, i.olusturma_tarihi, k.ad AS kategori, k.renk
+    "SELECT i.id, i.takip_no, i.baslik, i.durum, i.olusturma_tarihi, k.ad AS kategori, k.renk
      FROM ihbarlar i
      JOIN kategoriler k ON k.id = i.kategori_id
      WHERE i.mahalle_id = ? AND i.kullanici_id <> ? AND i.durum <> 'İptal'
@@ -76,7 +76,10 @@ $mahalledekiler = satirlar_getir(
     </div>
 
     <div class="kart">
-        <h3>Mahallemde neler oluyor?</h3>
+        <div class="kart-baslik">
+            <h3>Mahallemde neler oluyor?</h3>
+            <a href="harita.php">Haritada gör</a>
+        </div>
         <?php if (count($mahalledekiler) == 0): ?>
             <p style="color:var(--yazi-soluk)">Mahallenizde başka açık ihbar yok.</p>
         <?php endif; ?>
@@ -84,7 +87,7 @@ $mahalledekiler = satirlar_getir(
             <div class="yorum">
                 <span class="avatar" style="background:<?= e($m['renk']) ?>;color:#fff"><?= ikon('uyari', 16) ?></span>
                 <div>
-                    <strong><?= e($m['baslik']) ?></strong>
+                    <a href="ihbar_detay.php?id=<?= $m['id'] ?>"><strong><?= e($m['baslik']) ?></strong></a>
                     <div class="yorum-ust"><?= e($m['kategori']) ?> · <?= ne_zaman($m['olusturma_tarihi']) ?></div>
                     <div style="margin-top:4px"><?= durum_etiketi($m['durum']) ?></div>
                 </div>

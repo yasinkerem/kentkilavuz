@@ -73,18 +73,13 @@ require 'includes/header.php';
                     </div>
                 </div>
 
+                <div class="form-satir">
+                    <label for="eposta">E-posta</label>
+                    <input type="email" id="eposta" name="eposta" value="<?= eski('eposta') ?>" required>
+                </div>
+
                 <div class="form-ikili">
-                    <div class="form-satir">
-                        <label for="eposta">E-posta</label>
-                        <input type="email" id="eposta" name="eposta" value="<?= eski('eposta') ?>" required>
-                    </div>
-                    <div class="form-satir">
-                        <label for="mahalle_id">Mahalle</label>
-                        <select id="mahalle_id" name="mahalle_id" required>
-                            <option value="">Seçiniz</option>
-                            <?= mahalle_secenekleri($_POST['mahalle_id'] ?? '') ?>
-                        </select>
-                    </div>
+                    <?php $secili_mahalle_id = $_POST['mahalle_id'] ?? ''; require 'includes/ilce_mahalle.php'; ?>
                 </div>
 
                 <div class="form-ikili">
