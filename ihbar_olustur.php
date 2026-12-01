@@ -7,14 +7,21 @@ $kategoriler = satirlar_getir("SELECT * FROM kategoriler WHERE aktif = 1 ORDER B
 $form = [
     'kategori_id' => '', 'mahalle_id' => $oturum['mahalle_id'], 'baslik' => '',
     'aciklama' => '', 'adres' => '', 'oncelik' => 'Normal', 'foto' => '',
+    'enlem' => '', 'boylam' => '',
 ];
 $hatalar = [];
+$yakin_ihbar = null;
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $hatalar = ihbar_formunu_oku($form);
 
+    // İş kuralı 2: 150 m içinde aynı türde açık ihbar varsa yeni kayıt açılmaz
+    if (count($hatalar) == 0) {
+        $yakin_ihbar = yakindaki_acik_ihbar($form['kategori_id'], $form['enlem'], $form['boylam']);
+    }
+
     $foto = null;
-    if (count($hatalar) == 0 && !empty($_FILES['foto']['name'])) {
+    if (count($hatalar) == 0 && !$yakin_ihbar && !empty($_FILES['foto']['name'])) {
         $foto_hatasi = '';
         $foto = foto_yukle($_FILES['foto'], $foto_hatasi);
         if ($foto === false) {
@@ -22,16 +29,14 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         }
     }
 
-    if (count($hatalar) == 0) {
-        // Harita 4. haftada eklenecek, şimdilik mahallenin merkez koordinatı kullanılıyor
-        $mahalle = satir_getir("SELECT enlem, boylam FROM mahalleler WHERE id = ?", [$form['mahalle_id']]);
+    if (count($hatalar) == 0 && !$yakin_ihbar) {
         $takip_no = takip_no_uret();
 
         sorgu(
             "INSERT INTO ihbarlar (takip_no, kullanici_id, kategori_id, mahalle_id, baslik, aciklama, adres, enlem, boylam, foto, oncelik)
              VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
             [$takip_no, $oturum['id'], $form['kategori_id'], $form['mahalle_id'], $form['baslik'],
-             $form['aciklama'], $form['adres'], $mahalle['enlem'], $mahalle['boylam'], $foto, $form['oncelik']]
+             $form['aciklama'], $form['adres'], $form['enlem'], $form['boylam'], $foto, $form['oncelik']]
         );
         $yeni_id = mysqli_insert_id($baglanti);
 

@@ -4,6 +4,15 @@ $oncelikler = ['Düşük' => 'dusuk', 'Normal' => 'normal', 'Yüksek' => 'yuksek
 ?>
 <?php hatalari_goster($hatalar); ?>
 
+<?php if (!empty($yakin_ihbar)): ?>
+    <div class="uyari uyari-bilgi">
+        <strong>Bu sorun zaten bildirilmiş olabilir.</strong>
+        150 m yakında aynı türde açık bir ihbar var: <?= e($yakin_ihbar['takip_no']) ?> - <?= e($yakin_ihbar['baslik']) ?>.
+        Yeni ihbar açmak yerine o ihbara destek verebilirsiniz.
+        <a href="ihbar_detay.php?id=<?= $yakin_ihbar['id'] ?>">İhbarı görüntüle ve destek ver</a>
+    </div>
+<?php endif; ?>
+
 <form method="post" enctype="multipart/form-data" novalidate>
     <div class="kart bosluk-alt">
         <h3>1. Sorunun türü</h3>
@@ -44,18 +53,14 @@ $oncelikler = ['Düşük' => 'dusuk', 'Normal' => 'normal', 'Yüksek' => 'yuksek
     <div class="kart bosluk-alt">
         <h3>3. Konum ve fotoğraf</h3>
         <div class="form-ikili">
-            <div class="form-satir">
-                <label for="mahalle_id">Mahalle</label>
-                <select id="mahalle_id" name="mahalle_id">
-                    <option value="">Seçiniz</option>
-                    <?= mahalle_secenekleri($form['mahalle_id']) ?>
-                </select>
-            </div>
-            <div class="form-satir">
-                <label for="adres">Sokak / adres tarifi</label>
-                <input type="text" id="adres" name="adres" maxlength="200" value="<?= e($form['adres']) ?>" placeholder="Örn: Atatürk Cad. No: 42 önü">
-            </div>
+            <?php $secili_mahalle_id = $form['mahalle_id']; require __DIR__ . '/ilce_mahalle.php'; ?>
         </div>
+        <div class="form-satir">
+            <label for="adres">Sokak / adres tarifi</label>
+            <input type="text" id="adres" name="adres" maxlength="200" value="<?= e($form['adres']) ?>" placeholder="Örn: Atatürk Cad. No: 42 önü">
+        </div>
+
+        <?php require __DIR__ . '/konum_secici.php'; ?>
 
         <div class="form-satir">
             <label for="foto">Fotoğraf <small>(isteğe bağlı, JPG/PNG/WEBP, en fazla 2 MB)</small></label>

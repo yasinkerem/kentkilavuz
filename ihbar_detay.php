@@ -16,7 +16,7 @@ $ihbar = satir_getir(
     [$id]
 );
 
-if (!$ihbar || !ihbari_gorebilir_mi($ihbar, $oturum)) {
+if (!$ihbar || !ihbar_sayfasini_gorebilir_mi($ihbar, $oturum)) {
     http_response_code(404);
     $sayfa_basligi = 'İhbar bulunamadı';
     require 'includes/header.php';
@@ -66,12 +66,8 @@ $sevkler = satirlar_getir(
     [$id]
 );
 
-$yorumlar = satirlar_getir(
-    "SELECT y.*, u.ad_soyad, u.rol FROM yorumlar y
-     JOIN kullanicilar u ON u.id = y.kullanici_id
-     WHERE y.ihbar_id = ? ORDER BY y.tarih",
-    [$id]
-);
+// Başka bir vatandaşın ihbarına bakılıyorsa sayfa herkese açık görünümde açılır
+$baskasinin_ihbari = $oturum['rol'] == 'vatandas' && $oturum['id'] != $ihbar['kullanici_id'];
 
 $destek_sayisi = deger_getir("SELECT COUNT(*) FROM destekler WHERE ihbar_id = ?", [$id]);
 
@@ -80,6 +76,9 @@ $simdiki_adim = array_search($ihbar['durum'], $adimlar);
 
 $sayfa_basligi = $ihbar['takip_no'];
 $aktif_sayfa = $oturum['rol'] == 'vatandas' ? 'ihbarlarim' : 'ihbarlar';
+if ($baskasinin_ihbari) {
+    $aktif_sayfa = 'tum';
+}
 require 'includes/header.php';
 ?>
 
@@ -140,30 +139,14 @@ require 'includes/header.php';
                 <p style="margin-top:0"><?= nl2br(e($ihbar['aciklama'])) ?></p>
             </div>
 
-            <div class="kart">
-                <h3>Notlar ve yorumlar (<?= count($yorumlar) ?>)</h3>
-                <?php if (count($yorumlar) == 0): ?>
-                    <p style="color:var(--yazi-soluk);margin:0">Henüz yorum yok.</p>
-                <?php endif; ?>
-                <?php foreach ($yorumlar as $y): ?>
-                    <div class="yorum">
-                        <span class="avatar"><?= e(bas_harfler($y['ad_soyad'])) ?></span>
-                        <div>
-                            <div class="yorum-ust">
-                                <strong><?= e($y['ad_soyad']) ?></strong>
-                                <?php if ($y['rol'] != 'vatandas'): ?>
-                                    <span class="personel-rozet"><?= rol_adi($y['rol']) ?></span>
-                                <?php endif; ?>
-                                · <?= ne_zaman($y['tarih']) ?>
-                            </div>
-                            <p><?= nl2br(e($y['metin'])) ?></p>
-                        </div>
-                    </div>
-                <?php endforeach; ?>
-            </div>
+            <?php require 'includes/yorumlar.php'; ?>
         </div>
 
         <aside>
+            <?php if ($oturum['rol'] == 'vatandas' && $ihbar['durum'] != 'İptal'): ?>
+                <?php require 'includes/destek_kutusu.php'; ?>
+            <?php endif; ?>
+
             <?php if ($personel_mi): ?>
                 <form class="kart bosluk-alt" method="post">
                     <h3>Durumu güncelle</h3>
@@ -186,6 +169,9 @@ require 'includes/header.php';
             <div class="kart bosluk-alt">
                 <h3>İhbar bilgileri</h3>
                 <dl class="bilgi-listesi" style="grid-template-columns:1fr">
+                    <?php if ($baskasinin_ihbari): ?>
+                        <dt>Bildiren</dt><dd><?= e(maskele($ihbar['bildiren'])) ?></dd>
+                    <?php endif; ?>
                     <dt>Sorumlu birim</dt><dd><?= e($ihbar['sorumlu_birim']) ?></dd>
                     <dt>Konum</dt>
                     <dd><?= e($ihbar['mahalle']) ?> Mah., <?= e($ihbar['ilce']) ?><br><small style="font-weight:400"><?= e($ihbar['adres']) ?></small></dd>

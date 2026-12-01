@@ -48,6 +48,19 @@ function foto_sil($yol)
     }
 }
 
+// Herkese açık listelerde kişinin adını gizler: "Murat Şahin" -> "M*** Ş***"
+function maskele($ad_soyad)
+{
+    $parcalar = explode(' ', trim($ad_soyad));
+    $sonuc = [];
+    foreach ($parcalar as $parca) {
+        if ($parca != '') {
+            $sonuc[] = mb_substr($parca, 0, 1) . '***';
+        }
+    }
+    return implode(' ', $sonuc);
+}
+
 // Vatandaş yalnızca kendi ihbarını, saha şefi yalnızca ekibine atananları görebilir
 function ihbari_gorebilir_mi($ihbar, $kullanici)
 {
@@ -72,6 +85,8 @@ function ihbar_formunu_oku(&$form)
     $form['aciklama'] = trim($_POST['aciklama'] ?? '');
     $form['adres'] = trim($_POST['adres'] ?? '');
     $form['oncelik'] = $_POST['oncelik'] ?? '';
+    $form['enlem'] = trim($_POST['enlem'] ?? '');
+    $form['boylam'] = trim($_POST['boylam'] ?? '');
 
     $hatalar = [];
     if (!deger_getir("SELECT COUNT(*) FROM kategoriler WHERE id = ? AND aktif = 1", [$form['kategori_id']])) {
@@ -88,6 +103,13 @@ function ihbar_formunu_oku(&$form)
     }
     if (!deger_getir("SELECT COUNT(*) FROM mahalleler WHERE id = ?", [$form['mahalle_id']])) {
         $hatalar[] = 'Mahalle seçin.';
+    }
+
+    // Konum haritadan seçilir, Manisa dışı kabul edilmez (manisa_icinde_mi)
+    if (!is_numeric($form['enlem']) || !is_numeric($form['boylam'])) {
+        $hatalar[] = 'Haritaya tıklayarak sorunun konumunu işaretleyin.';
+    } elseif (!manisa_icinde_mi((float) $form['enlem'], (float) $form['boylam'])) {
+        $hatalar[] = 'Seçilen konum Manisa sınırları dışında. Manisa içinde bir konum seçin.';
     }
     return $hatalar;
 }
