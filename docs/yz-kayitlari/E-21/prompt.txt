@@ -1,0 +1,5 @@
+ihbar listemde çok kayıt var 10 ihbar gösterip altında sayfa numaraları olsun istiyorum anlatır mısın sorguda kendi satirlar_getir ve deger_getir fonksiyonlarımı kullanıyorum tablodaki anahtar sütun id
+
+bu kodu başka listelerde de kullanacağım fonksiyon olarak ayırır mısın sayfa numarası geçersizse ilk ya da son sayfa açılsın
+
+numaraların altta görünen kısmı da fonksiyon olsun arama yaptıysam sayfa değişince aramam kaybolmasın tek sayfa varsa hiçbir şey çıkmasın örnek kod verir misin

@@ -1,0 +1,5 @@
+bütün ihbarları bir haritada göstermek istiyorum her ihbar kendi kategorisinin renginde bir nokta olsun iptal edilenler görünmesin kodunu verir misin
+
+haritanın yanına kategori seçme kutuları açık çözülen ve hepsi diye durum seçimi ve ilçe seçimi koyalım sayfa ilk açılınca bütün kategoriler seçili gelsin örnek kod verir misin
+
+noktaya tıklayınca ihbarın başlığı kategorisi durumu ve detaya git bağlantısı çıksın saha şefi sadece ekibine atanan ihbarın detayını açabilsin menüye harita bağlantısı vatandaş paneline de haritada gör bağlantısı ekleyelim bunları nasıl yaparım

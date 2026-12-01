@@ -1,0 +1,7 @@
+giriş yapan kullanıcı ad soyad telefon ve mahallesini değiştirebilsin e-posta değişmesin telefon yazılırsa 05 ile başlayıp 11 hane olsun profil sayfasının kodunu verir misin
+
+aynı sayfaya parola değiştirme ekleyelim eski parola doğru olmalı yeni parola en az 6 karakter harf ve rakam içersin iki form karışmasın nasıl yaparım anlatır mısın
+
+iletişim formundan gelen mesajları yönetici görsün okunmamışlar ve hepsi diye sekme olsun okundu ve sil düğmeleri olsun menüde okunmamış sayısını gösterecek bir fonksiyon da lazım kodunu verir misin
+
+vatandaş panelindeki son ihbarlarımda başlığa tıklayınca ihbarın detayına gitsin bunu nasıl yaparım

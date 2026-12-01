@@ -1,0 +1,5 @@
+ihbar formuna bir harita koymak istiyorum vatandaş sorunun olduğu yere tıklayınca o noktanın konumu forma kaydedilsin leaflet kullanmak istiyorum nasıl yaparım anlatır mısın
+
+mahalle seçince harita o mahalleye yaklaşsın daha önce seçilmiş bir konum varsa sayfa açılınca işaret orada görünsün sadece manisa sınırları içinde bir yer seçilebilsin kodunu verir misin
+
+aynı yerde aynı türde açık bir ihbar varsa yenisi açılmasın istiyorum 150 metre içinde mi diye bakmam lazım iki nokta arasındaki mesafeyi metre olarak bulan ve yakında açık ihbar var mı diye bakan fonksiyonları yazar mısın konum manisa içinde mi diye bakan bir fonksiyon da lazım
