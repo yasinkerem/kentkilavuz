@@ -1,0 +1,7 @@
+giriş yapmayan biri de şehirdeki ihbarları görebilsin istiyorum ama kişisel bilgiler gizli olsun iptal edilenler de görünmesin böyle bir sayfa nasıl olur kodunu verir misin
+
+ihbarı açan kişinin adı herkese açık listede tam görünmesin murat şahin yerine m*** ş*** gibi yazsın türkçe harflerde sorun çıkmasın bunun örnek kodunu verir misin
+
+listeye arama kategori mahalle ve duruma göre filtre koyalım her ihbarın yanında kaç kişi destek vermiş görünsün giriş yapan kişi kendi ihbarını görürse adı yerine siz yazsın kodunu verir misin
+
+ihbarın başlığına tıklayınca giriş yapmamış biri takip sorgulama sayfasına gitsin giriş yapan vatandaş operatör ve yönetici ihbar detayına gitsin saha şefi de sorgulama sayfasına gitsin giriş yapmayanlara üstte giriş yapın diye bir uyarı da çıksın ayrıca menüye ve altta ekleyeceğimiz bağlantıya Tüm İhbarlar da eklenecek bunları da yazar mısın

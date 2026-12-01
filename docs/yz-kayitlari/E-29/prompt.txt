@@ -1,0 +1,3 @@
+ihbar formuna eklediğimiz haritadan gelen konumu ihbarla birlikte kaydetmek istiyorum konum seçilmemişse ya da manisa dışındaysa formda hata çıksın kodunu verir misin
+
+kaydetmeden önce 150 metre içinde aynı türde açık ihbar var mı diye bakmak istiyorum varsa kayıt açılmasın fotoğraf da yüklenmesin formun üstünde bu sorun zaten bildirilmiş olabilir yazsın ve o ihbara destek vermesi için bağlantı çıksın nasıl yaparım anlatır mısın

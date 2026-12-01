@@ -1,0 +1,3 @@
+vatandaş sadece kendi ihbarının detayını görebiliyor tüm ihbarlar listesinden başkasınınkine de tıklayınca açılsın ama iptal edilmiş olan açılmasın adresi elle yazsa bile bildiren adı gizli olsun düzenleme ve iletişim bilgisi görünmesin nasıl yaparım anlatır mısın
+
+detay sayfası çok uzadı yorumlar ve destek kısmını ayrı dosyalara koyup sayfaya çağırmak istiyorum iptal edilmiş ihbarda destek kutusu çıkmasın kodunu verir misin
