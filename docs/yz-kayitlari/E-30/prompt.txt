@@ -1,0 +1,5 @@
+kayıt profil ve ihbar formunda önce ilçe seçilsin sonra o ilçenin mahalleleri gelsin sayfa yenilenmeden olsun istiyorum seçilen ilçenin mahallelerini veren küçük bir php dosyası ve bunu kullanan javascript kodunu verir misin
+
+ilçe ve mahalle kutularını her formda tekrar yazmamak için ortak bir dosya yapalım düzenlerken kayıtlı mahallenin ilçesi seçili gelsin kodunu verir misin
+
+ihbar düzenlerken de konum değişirse 150 metre kuralı kontrol edilsin ama düzenlenen ihbarın kendisi sayılmasın bir de harita sayfası ve formdaki harita kutusu için css yazar mısın

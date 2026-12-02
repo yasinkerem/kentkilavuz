@@ -1,0 +1,7 @@
+ihbar detayına ben de yaşıyorum diye destek düğmesi koymak istiyorum sadece vatandaş versin kendi ihbarına çözülmüş ya da iptal ihbara veremesin aynı ihbara bir kez günde de en fazla bir destek olsun destek verene 15 puan eklensin kodunu verir misin
+
+destek sayısını ve düğmeyi gösteren bir kutu yapar mısın destek verdiyse verildi yazsın veremiyorsa sebebini göstersin
+
+ihbar detayına yorum yazma ve silme ekleyelim yorum 3 ile 500 karakter arası olsun iptal ihbara yazılmasın yorumu yazan ya da yönetici silebilsin başka vatandaşların adı gizli görünsün kendi yorumunda siz yazsın kodunu verir misin
+
+destek kutusu ve yorum formu için css yazar mısın menüde mesajlar yanında okunmamış sayısı çıksın kullanıcı adına tıklayınca profile gitsin

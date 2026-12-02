@@ -1,0 +1,7 @@
+operatörün gördüğü ihbarlar sayfasına arama kutusu eklemek istiyorum başlık veya takip numarasını yazınca bulsun diğer filtrelerle de beraber çalışsın örnek kod verir misin
+
+bir de tarih aralığı koymak istiyorum başlangıç ve bitiş tarihi seçilecek başlangıç bitişten sonra olursa uyarı çıksın ve tarih filtresi uygulanmasın anlatır mısın nasıl kontrol edeyim
+
+listeyi en yeni en eski önceliğe göre ve en çok destek alana göre sıralamak istiyorum seçilebilsin adres çubuğuna başka bir şey yazılırsa hata vermesin en yeniye dönsün bunun kodunu verir misin
+
+sayfa başına 10 ihbar göstersin altta sayfa numaraları olsun kaç ihbar bulundu ve kaçıncı sayfadayız yazsın bu numaraların görünümü için css de yazar mısın
