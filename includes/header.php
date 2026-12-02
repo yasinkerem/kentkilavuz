@@ -9,6 +9,7 @@ if ($kullanici) {
     $menu = [
         'index' => ['index.php', 'Ana Sayfa'],
         'sorgula' => ['ihbar_sorgula.php', 'İhbar Sorgula'],
+        'tum' => ['tum_ihbarlar.php', 'Tüm İhbarlar'],
         'hakkimizda' => ['hakkimizda.php', 'Hakkımızda'],
         'yardim' => ['yardim.php', 'Yardım'],
         'iletisim' => ['iletisim.php', 'İletişim'],
@@ -40,12 +41,17 @@ if ($kullanici) {
 
         <nav class="ana-menu">
             <?php foreach ($menu as $kod => $oge): ?>
-                <a href="<?= $oge[0] ?>" class="<?= $aktif_sayfa == $kod ? 'aktif' : '' ?>"><?= $oge[1] ?></a>
+                <a href="<?= $oge[0] ?>" class="<?= $aktif_sayfa == $kod ? 'aktif' : '' ?>">
+                    <?= $oge[1] ?>
+                    <?php if ($kod == 'mesajlar' && okunmamis_mesaj_sayisi() > 0): ?>
+                        <span class="sayac"><?= okunmamis_mesaj_sayisi() ?></span>
+                    <?php endif; ?>
+                </a>
             <?php endforeach; ?>
 
             <div class="menu-hesap">
                 <?php if ($kullanici): ?>
-                    <a href="panel.php" class="menu-kullanici">
+                    <a href="profil.php" class="menu-kullanici <?= $aktif_sayfa == 'profil' ? 'aktif' : '' ?>" title="Profilim">
                         <span class="avatar avatar-kucuk"><?= e(bas_harfler($kullanici['ad_soyad'])) ?></span>
                         <span>
                             <?= e($kullanici['ad_soyad']) ?>

@@ -29,6 +29,28 @@ if (fotoAlani) {
     });
 }
 
+// İlçe seçilince o ilçenin mahallelerini sunucudan (JSON) getir
+var ilceSecimi = document.getElementById('ilce');
+var mahalleSecimi = document.getElementById('mahalle_id');
+if (ilceSecimi && mahalleSecimi) {
+    ilceSecimi.addEventListener('change', function () {
+        mahalleSecimi.innerHTML = '<option value="">Yükleniyor...</option>';
+        fetch('api/mahalleler.php?ilce=' + encodeURIComponent(ilceSecimi.value))
+            .then(function (cevap) { return cevap.json(); })
+            .then(function (mahalleler) {
+                mahalleSecimi.innerHTML = '<option value="">' + (mahalleler.length ? 'Seçiniz' : 'Önce ilçe seçin') + '</option>';
+                mahalleler.forEach(function (m) {
+                    var secenek = document.createElement('option');
+                    secenek.value = m.id;
+                    secenek.textContent = m.ad;
+                    secenek.dataset.enlem = m.enlem;
+                    secenek.dataset.boylam = m.boylam;
+                    mahalleSecimi.appendChild(secenek);
+                });
+            });
+    });
+}
+
 // Karakter sayacı (data-sayac="en_az" verilen textarea'lar için)
 document.querySelectorAll('textarea[data-sayac]').forEach(function (alan) {
     var bilgi = document.createElement('small');

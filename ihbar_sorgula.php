@@ -23,6 +23,17 @@ if ($takip_no != '') {
     }
 }
 
+// İptal edilmemiş ihbarın yorumları da gösterilir
+$yorumlar = [];
+if ($ihbar && $ihbar['durum'] != 'İptal') {
+    $yorumlar = satirlar_getir(
+        "SELECT y.metin, y.tarih, u.ad_soyad, u.rol FROM yorumlar y
+         JOIN kullanicilar u ON u.id = y.kullanici_id
+         WHERE y.ihbar_id = ? ORDER BY y.tarih",
+        [$ihbar['id']]
+    );
+}
+
 // Durum çizelgesi için hangi adımda olduğumuzu buluyoruz
 $adimlar = ['Bekliyor', 'Ekip Yolda', 'Çalışılıyor', 'Çözüldü'];
 $simdiki_adim = $ihbar ? array_search($ihbar['durum'], $adimlar) : false;
@@ -54,6 +65,14 @@ require 'includes/header.php';
 
     <?php if ($ihbar): ?>
         <div class="kart">
+            <?php if ($ihbar['durum'] != 'İptal'): ?>
+                <?php if ($ihbar['foto']): ?>
+                    <img src="<?= e($ihbar['foto']) ?>" alt="İhbar fotoğrafı" class="detay-foto">
+                <?php else: ?>
+                    <div class="foto-yok"><span><?= ikon('kamera', 22) ?> Fotoğraf eklenmemiş</span></div>
+                <?php endif; ?>
+            <?php endif; ?>
+
             <div class="ihbar-ozet-ust">
                 <div>
                     <small style="color:var(--yazi-soluk)"><?= e($ihbar['takip_no']) ?></small>
@@ -93,6 +112,35 @@ require 'includes/header.php';
                 <dt>Açıklama</dt><dd><?= nl2br(e($ihbar['aciklama'])) ?></dd>
             </dl>
         </div>
+
+        <?php if ($ihbar['durum'] != 'İptal'): ?>
+            <div class="kart" style="margin-top:20px">
+                <h3>Notlar ve yorumlar (<?= count($yorumlar) ?>)</h3>
+                <?php if (count($yorumlar) == 0): ?>
+                    <p style="color:var(--yazi-soluk);margin:0">Henüz yorum yok.</p>
+                <?php endif; ?>
+                <?php foreach ($yorumlar as $y): ?>
+                    <div class="yorum">
+                        <span class="avatar"><?= e(bas_harfler($y['ad_soyad'])) ?></span>
+                        <div>
+                            <div class="yorum-ust">
+                                <?php if ($y['rol'] == 'vatandas'): ?>
+                                    <strong><?= e(maskele($y['ad_soyad'])) ?></strong>
+                                <?php else: ?>
+                                    <strong><?= e($y['ad_soyad']) ?></strong>
+                                    <span class="personel-rozet"><?= rol_adi($y['rol']) ?></span>
+                                <?php endif; ?>
+                                · <?= ne_zaman($y['tarih']) ?>
+                            </div>
+                            <p><?= nl2br(e($y['metin'])) ?></p>
+                        </div>
+                    </div>
+                <?php endforeach; ?>
+                <?php if (!giris_yapmis_mi()): ?>
+                    <p style="color:var(--yazi-soluk);font-size:14px;margin:16px 0 0">Yorum yazmak ve destek vermek için <a href="giris.php">giriş yapın</a>.</p>
+                <?php endif; ?>
+            </div>
+        <?php endif; ?>
     <?php elseif ($takip_no == ''): ?>
         <div class="kart bos-durum">
             <?= ikon('ara', 40) ?>

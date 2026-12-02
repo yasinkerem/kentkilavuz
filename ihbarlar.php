@@ -5,18 +5,38 @@ $oturum = yetki_kontrol(['admin', 'operator']);
 
 $durumlar = ['Bekliyor', 'Ekip Yolda', 'Çalışılıyor', 'Çözüldü', 'İptal'];
 $oncelikler = ['Düşük', 'Normal', 'Yüksek', 'Acil'];
+$siralamalar = [
+    'yeni' => 'En yeni',
+    'eski' => 'En eski',
+    'oncelik' => 'Önceliğe göre',
+    'destek' => 'En çok destek alan',
+];
 $kategoriler = satirlar_getir("SELECT id, ad FROM kategoriler ORDER BY ad");
 
 $filtre = [
+    'ara' => trim($_GET['ara'] ?? ''),
     'durum' => $_GET['durum'] ?? '',
     'kategori_id' => $_GET['kategori_id'] ?? '',
     'oncelik' => $_GET['oncelik'] ?? '',
     'mahalle_id' => $_GET['mahalle_id'] ?? '',
+    'baslangic' => $_GET['baslangic'] ?? '',
+    'bitis' => $_GET['bitis'] ?? '',
+    'sirala' => $_GET['sirala'] ?? 'yeni',
 ];
+if (!isset($siralamalar[$filtre['sirala']])) {
+    $filtre['sirala'] = 'yeni';
+}
 
 // Seçilen filtrelere göre WHERE koşullarını oluşturuyoruz
 $kosullar = [];
 $parametreler = [];
+$uyari = '';
+
+if ($filtre['ara'] != '') {
+    $kosullar[] = '(i.baslik LIKE ? OR i.takip_no LIKE ?)';
+    $parametreler[] = '%' . $filtre['ara'] . '%';
+    $parametreler[] = '%' . $filtre['ara'] . '%';
+}
 if (in_array($filtre['durum'], $durumlar)) {
     $kosullar[] = 'i.durum = ?';
     $parametreler[] = $filtre['durum'];
@@ -34,16 +54,48 @@ if ($filtre['mahalle_id'] != '') {
     $parametreler[] = (int) $filtre['mahalle_id'];
 }
 
+// Tarih alanları YYYY-AA-GG biçiminde gelir
+$tarih_deseni = '/^\d{4}-\d{2}-\d{2}$/';
+if (!preg_match($tarih_deseni, $filtre['baslangic'])) $filtre['baslangic'] = '';
+if (!preg_match($tarih_deseni, $filtre['bitis'])) $filtre['bitis'] = '';
+
+if ($filtre['baslangic'] != '' && $filtre['bitis'] != '' && $filtre['baslangic'] > $filtre['bitis']) {
+    $uyari = 'Başlangıç tarihi bitiş tarihinden sonra olamaz, tarih filtresi uygulanmadı.';
+} else {
+    if ($filtre['baslangic'] != '') {
+        $kosullar[] = 'DATE(i.olusturma_tarihi) >= ?';
+        $parametreler[] = $filtre['baslangic'];
+    }
+    if ($filtre['bitis'] != '') {
+        $kosullar[] = 'DATE(i.olusturma_tarihi) <= ?';
+        $parametreler[] = $filtre['bitis'];
+    }
+}
+
+$where = '';
+if (count($kosullar) > 0) {
+    $where = ' WHERE ' . implode(' AND ', $kosullar);
+}
+
+$siralama_sql = [
+    'yeni' => 'i.olusturma_tarihi DESC',
+    'eski' => 'i.olusturma_tarihi ASC',
+    'oncelik' => "FIELD(i.oncelik, 'Acil', 'Yüksek', 'Normal', 'Düşük'), i.olusturma_tarihi DESC",
+    'destek' => 'destek DESC, i.olusturma_tarihi DESC',
+];
+
+$toplam = deger_getir("SELECT COUNT(*) FROM ihbarlar i" . $where, $parametreler);
+$sayfalama = sayfalama($toplam, 10);
+
 $sql = "SELECT i.*, k.ad AS kategori, m.ad AS mahalle, m.ilce, u.ad_soyad AS bildiren,
                (SELECT COUNT(*) FROM destekler d WHERE d.ihbar_id = i.id) AS destek
         FROM ihbarlar i
         JOIN kategoriler k ON k.id = i.kategori_id
         JOIN mahalleler m ON m.id = i.mahalle_id
-        JOIN kullanicilar u ON u.id = i.kullanici_id";
-if (count($kosullar) > 0) {
-    $sql .= ' WHERE ' . implode(' AND ', $kosullar);
-}
-$sql .= " ORDER BY i.olusturma_tarihi DESC";
+        JOIN kullanicilar u ON u.id = i.kullanici_id"
+    . $where
+    . " ORDER BY " . $siralama_sql[$filtre['sirala']]
+    . " LIMIT " . $sayfalama['limit'] . " OFFSET " . $sayfalama['offset'];
 $ihbarlar = satirlar_getir($sql, $parametreler);
 
 $sayfa_basligi = 'İhbarlar';
@@ -60,8 +112,15 @@ require 'includes/header.php';
 
 <div class="kapsayici sayfa-govde">
     <?php mesajlari_goster(); ?>
+    <?php if ($uyari): ?>
+        <div class="uyari uyari-hata"><?= e($uyari) ?></div>
+    <?php endif; ?>
 
     <form class="kart filtre-cubugu" method="get">
+        <div class="form-satir" style="flex:2">
+            <label for="ara">Ara</label>
+            <input type="text" id="ara" name="ara" value="<?= e($filtre['ara']) ?>" placeholder="Başlık veya takip no">
+        </div>
         <div class="form-satir">
             <label for="durum">Durum</label>
             <select id="durum" name="durum">
@@ -96,11 +155,32 @@ require 'includes/header.php';
                 <?= mahalle_secenekleri($filtre['mahalle_id']) ?>
             </select>
         </div>
+        <div class="form-satir">
+            <label for="baslangic">Başlangıç tarihi</label>
+            <input type="date" id="baslangic" name="baslangic" value="<?= e($filtre['baslangic']) ?>">
+        </div>
+        <div class="form-satir">
+            <label for="bitis">Bitiş tarihi</label>
+            <input type="date" id="bitis" name="bitis" value="<?= e($filtre['bitis']) ?>">
+        </div>
+        <div class="form-satir">
+            <label for="sirala">Sıralama</label>
+            <select id="sirala" name="sirala">
+                <?php foreach ($siralamalar as $kod => $ad): ?>
+                    <option value="<?= $kod ?>" <?= secili($kod, $filtre['sirala']) ?>><?= $ad ?></option>
+                <?php endforeach; ?>
+            </select>
+        </div>
         <button type="submit" class="buton"><?= ikon('filtre', 16) ?> Filtrele</button>
         <a href="ihbarlar.php" class="buton buton-gri">Temizle</a>
     </form>
 
-    <p style="color:var(--yazi-soluk)"><?= count($ihbarlar) ?> ihbar listeleniyor.</p>
+    <p style="color:var(--yazi-soluk)">
+        <?= $toplam ?> ihbar bulundu.
+        <?php if ($sayfalama['toplam_sayfa'] > 1): ?>
+            Sayfa <?= $sayfalama['sayfa'] ?> / <?= $sayfalama['toplam_sayfa'] ?>
+        <?php endif; ?>
+    </p>
 
     <div class="tablo-kutu kart" style="padding:0">
         <table class="tablo">
@@ -134,6 +214,8 @@ require 'includes/header.php';
             <?php endif; ?>
         </table>
     </div>
+
+    <?php sayfa_linkleri($sayfalama); ?>
 </div>
 
 <?php require 'includes/footer.php'; ?>

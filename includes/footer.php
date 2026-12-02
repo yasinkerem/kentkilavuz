@@ -12,6 +12,7 @@
         <div>
             <h4>Bağlantılar</h4>
             <a href="index.php">Ana Sayfa</a>
+            <a href="tum_ihbarlar.php">Tüm İhbarlar</a>
             <a href="ihbar_sorgula.php">İhbar Sorgula</a>
             <a href="hakkimizda.php">Hakkımızda</a>
             <a href="yardim.php">Yardım / SSS</a>
