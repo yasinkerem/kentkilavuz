@@ -1,0 +1,5 @@
+yönetici için kategori yönetimi sayfası istiyorum solda kategoriler açık ve toplam ihbar sayısı ve kaç ekip olduğu ile listelensin sağda aynı sayfada ekleme ve düzenleme formu olsun ad sorumlu birim açıklama renk ikon ve aktif kutusu olsun aynı adda iki kategori olamasın kodunu verir misin
+
+kategori silerken açık ihbarı varsa silinmesin pasife alınsın eski kayıtları ya da ekibi olan kategori de silinemezse pasife alınsın ve neden olduğu yazsın silmeden önce sorsun nasıl yaparım anlatır mısın
+
+menüye mahallem kategoriler ve ekipler bağlantıları rollerine göre eklensin operatör panelinde çalışma takvimi ve ekipler düğmeleri yönetici panelinde de kategorileri yönet ve çalışma takvimi bağlantıları olsun bunları ekler misin

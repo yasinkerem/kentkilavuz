@@ -1,0 +1,5 @@
+giriş sayfasına şifremi unuttum bağlantısı koyalım e posta yazınca 6 haneli 15 dakika geçerli bir kod üretilsin e posta gönderemeyeceğimiz için kod ekranda görünsün sonra kod ve yeni parola ile parola değiştirilsin kod bir kere kullanılsın yeni parola en az 6 karakter harf ve rakam içersin kodunu verir misin
+
+sistemde tek aktif yönetici kaldıysa o hesap silinemesin rolü değiştirilemesin ve pasife alınamasın bunu kontrol eden bir fonksiyon yazıp kullanıcı silme ve düzenleme sayfalarına nasıl eklerim anlatır mısın
+
+menüye yönetici ve operatör için ekip sevk ve raporlar saha şefi için iş emirlerim bağlantısı ekleyelim saha şefi panelinde de iş emirlerine git düğmesi olsun bunları ekler misin
