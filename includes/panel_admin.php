@@ -48,7 +48,10 @@ $son_kullanicilar = satirlar_getir(
 
 <div class="izgara izgara-2 bosluk-alt">
     <div class="kart">
-        <h3>Kategorilere göre ihbarlar</h3>
+        <div class="kart-baslik">
+            <h3>Kategorilere göre ihbarlar</h3>
+            <a href="kategoriler.php">Kategorileri yönet</a>
+        </div>
         <?php foreach ($kategori_dagilimi as $k): ?>
             <div class="cubuk-satir" style="--renk:<?= e($k['renk']) ?>">
                 <span><?= e($k['ad']) ?></span>
@@ -68,7 +71,7 @@ $son_kullanicilar = satirlar_getir(
                 </a>
             <?php endforeach; ?>
         </div>
-        <p style="margin:16px 0 0;color:var(--yazi-soluk);font-size:14px"><?= (int) $sayilar['acik'] ?> ihbar şu anda açık durumda.</p>
+        <p style="margin:16px 0 0;color:var(--yazi-soluk);font-size:14px"><?= (int) $sayilar['acik'] ?> ihbar şu anda açık durumda. <a href="calismalar.php">Çalışma takvimi</a></p>
     </div>
 </div>
 

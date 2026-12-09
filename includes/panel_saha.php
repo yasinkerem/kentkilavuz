@@ -59,8 +59,8 @@ $tamamlanan = deger_getir(
                 <?php endforeach; ?>
             </table>
         </div>
-        <p style="color:var(--yazi-soluk);font-size:14px;margin-bottom:0">
-            Çalışmaya başlama ve kanıt fotoğrafıyla işi kapatma işlemleri saha modülüyle birlikte eklenecek.
+        <p style="margin-bottom:0">
+            <a href="is_emirlerim.php" class="buton"><?= ikon('kamyon', 16) ?> İş emirlerine git</a>
         </p>
     <?php endif; ?>
 </div>

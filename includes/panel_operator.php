@@ -45,6 +45,11 @@ $ekipler = satirlar_getir(
     </div>
 </div>
 
+<div class="islemler bosluk-alt">
+        <a href="calismalar.php" class="buton buton-gri"><?= ikon('bina', 16) ?> Çalışma Takvimi</a>
+        <a href="ekipler.php" class="buton buton-gri"><?= ikon('kamyon', 16) ?> Ekipler</a>
+</div>
+
 <div class="izgara duzen-sag">
     <div class="kart">
         <div class="kart-baslik">
@@ -74,7 +79,10 @@ $ekipler = satirlar_getir(
     </div>
 
     <div class="kart">
-        <h3>Saha ekipleri</h3>
+        <div class="kart-baslik">
+            <h3>Saha ekipleri</h3>
+            <a href="ekipler.php">Ekipleri yönet</a>
+        </div>
         <?php foreach ($ekipler as $ekip): ?>
             <div class="yorum">
                 <div style="flex:1">

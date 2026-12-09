@@ -228,6 +228,16 @@ function yetki_kontrol($izinli_roller)
     return $kullanici;
 }
 
+// İş kuralı 6: verilen kullanıcı sistemdeki tek aktif yönetici mi?
+function son_yonetici_mi($kullanici_id)
+{
+    $kullanici = satir_getir("SELECT rol, aktif FROM kullanicilar WHERE id = ?", [$kullanici_id]);
+    if (!$kullanici || $kullanici['rol'] != 'admin' || $kullanici['aktif'] == 0) {
+        return false;
+    }
+    return deger_getir("SELECT COUNT(*) FROM kullanicilar WHERE rol = 'admin' AND aktif = 1") <= 1;
+}
+
 function rol_menusu($rol)
 {
     $menuler = [
@@ -236,6 +246,7 @@ function rol_menusu($rol)
             'olustur' => ['ihbar_olustur.php', 'İhbar Oluştur'],
             'ihbarlarim' => ['ihbarlarim.php', 'İhbarlarım'],
             'tum' => ['tum_ihbarlar.php', 'Tüm İhbarlar'],
+            'mahallem' => ['mahallem.php', 'Mahallem'],
             'sorgula' => ['ihbar_sorgula.php', 'İhbar Sorgula'],
             'yardim' => ['yardim.php', 'Yardım'],
         ],
@@ -243,11 +254,14 @@ function rol_menusu($rol)
             'panel' => ['panel.php', 'Panel'],
             'ihbarlar' => ['ihbarlar.php', 'İhbarlar'],
             'harita' => ['harita.php', 'Harita'],
+            'sevk' => ['sevk.php', 'Ekip Sevk'],
+            'raporlar' => ['raporlar.php', 'Raporlar'],
             'sorgula' => ['ihbar_sorgula.php', 'İhbar Sorgula'],
             'yardim' => ['yardim.php', 'Yardım'],
         ],
         'saha' => [
-            'panel' => ['panel.php', 'İş Emirlerim'],
+            'panel' => ['panel.php', 'Panel'],
+            'isler' => ['is_emirlerim.php', 'İş Emirlerim'],
             'harita' => ['harita.php', 'Harita'],
             'sorgula' => ['ihbar_sorgula.php', 'İhbar Sorgula'],
             'yardim' => ['yardim.php', 'Yardım'],
@@ -257,6 +271,9 @@ function rol_menusu($rol)
             'ihbarlar' => ['ihbarlar.php', 'İhbarlar'],
             'harita' => ['harita.php', 'Harita'],
             'kullanicilar' => ['kullanicilar.php', 'Kullanıcılar'],
+            'kategoriler' => ['kategoriler.php', 'Kategoriler'],
+            'ekipler' => ['ekipler.php', 'Ekipler'],
+            'raporlar' => ['raporlar.php', 'Raporlar'],
             'mesajlar' => ['mesajlar.php', 'Mesajlar'],
         ],
     ];

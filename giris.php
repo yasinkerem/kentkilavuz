@@ -77,6 +77,7 @@ require 'includes/header.php';
                 <button type="submit" class="buton buton-tam buton-buyuk">Giriş Yap</button>
             </form>
 
+            <p class="yetki-alt"><a href="sifremi_unuttum.php">Şifremi unuttum</a></p>
             <p class="yetki-alt">Hesabınız yok mu? <a href="kayit.php">Hemen kayıt olun</a></p>
 
             <details class="test-hesaplar">

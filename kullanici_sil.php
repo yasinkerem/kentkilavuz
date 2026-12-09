@@ -14,6 +14,9 @@ if (!$kullanici) {
     mesaj_ekle('hata', 'Kullanıcı bulunamadı.');
 } elseif ($id == $oturum['id']) {
     mesaj_ekle('hata', 'Kendi hesabınızı silemezsiniz.');
+} elseif (son_yonetici_mi($id)) {
+    // İş kuralı 6: sistemdeki son aktif yönetici silinemez
+    mesaj_ekle('hata', 'Sistemdeki son aktif yönetici silinemez.');
 } else {
     try {
         sorgu("DELETE FROM kullanicilar WHERE id = ?", [$id]);

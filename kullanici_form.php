@@ -20,6 +20,7 @@ if ($duzenleme) {
 $hatalar = [];
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+    $eski_rol = $form['rol'];
     $form['ad_soyad'] = trim($_POST['ad_soyad'] ?? '');
     $form['eposta'] = trim(mb_strtolower($_POST['eposta'] ?? ''));
     $form['telefon'] = preg_replace('/\D/', '', $_POST['telefon'] ?? '');
@@ -54,6 +55,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     // Yönetici kendi hesabının rolünü düşürür ya da pasife alırsa panele giremez
     if ($duzenleme && $id == $oturum['id'] && ($form['rol'] != 'admin' || $form['aktif'] == 0)) {
         $hatalar[] = 'Kendi hesabınızın rolünü değiştiremez veya pasife alamazsınız.';
+    } elseif ($duzenleme && $eski_rol == 'admin' && ($form['rol'] != 'admin' || $form['aktif'] == 0) && son_yonetici_mi($id)) {
+        // İş kuralı 6: sistemdeki son aktif yöneticinin rolü düşürülemez
+        $hatalar[] = 'Bu hesap sistemdeki son aktif yönetici, rolü değiştirilemez veya pasife alınamaz.';
     }
 
     if (count($hatalar) == 0) {
