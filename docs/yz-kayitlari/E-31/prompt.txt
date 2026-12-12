@@ -1,0 +1,7 @@
+belediyenin su kesintisi asfalt gibi çalışmalarını yönetici ve operatör girebilsin listede durum ve ilçeye göre süzülsün devam edenler en üstte olsun 10 tanede bir sayfa olsun düzenle ve sil düğmeleri de olsun kodunu verir misin
+
+çalışma ekleme ve düzenleme formunu aynı sayfada yapalım başlık en az 5 harf olsun ilçe mahalle ve sorumlu birim seçilsin bitiş tarihi başlangıçtan önce olamasın tamamlanmış çalışma düzenlenemesin silerken emin misin diye sorsun nasıl yaparım anlatır mısın
+
+mahallem diye bir sayfa istiyorum kullanıcının kendi mahallesi gelsin isterse başka mahalle seçebilsin üstte açık ihbar çözülen ihbar bu ayki çalışma ve toplam destek sayıları olsun altında önceki sonraki ay düğmeli bir takvimde çalışmalar görünsün planlı çalışmalar en çok destek alan 3 ihbar ve açık ihbarlar da listelensin kodunu verir misi
+
+takvim ve mahalle seçimi için css yazar mısın bugünün kutusu belli olsun telefonda sığsın çalışma ve ekip durumları renkli etiket olarak görünsün kategori renkleri küçük bir kare olsun menü çok kalabalık oldu dar ekranda sığması için de bir şeyler yapalım

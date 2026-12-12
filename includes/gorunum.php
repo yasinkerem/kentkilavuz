@@ -42,6 +42,20 @@ function durum_etiketi($durum)
     return '<span class="etiket etiket-' . $sinif . '">' . e($durum) . '</span>';
 }
 
+function calisma_etiketi($durum)
+{
+    $siniflar = ['Planlandı' => 'yolda', 'Devam Ediyor' => 'calisiliyor', 'Tamamlandı' => 'cozuldu'];
+    $sinif = $siniflar[$durum] ?? 'yolda';
+    return '<span class="etiket etiket-' . $sinif . '">' . e($durum) . '</span>';
+}
+
+function ekip_durum_etiketi($durum)
+{
+    $siniflar = ['Müsait' => 'cozuldu', 'Görevde' => 'yolda', 'Bakımda' => 'iptal'];
+    $sinif = $siniflar[$durum] ?? 'iptal';
+    return '<span class="etiket etiket-' . $sinif . '">' . e($durum) . '</span>';
+}
+
 function oncelik_etiketi($oncelik)
 {
     $siniflar = ['Düşük' => 'dusuk', 'Normal' => 'normal', 'Yüksek' => 'yuksek', 'Acil' => 'acil'];

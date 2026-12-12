@@ -1,0 +1,3 @@
+ekip sevk sayfasındaki her ihbar kartı için css yazar mısın solda ihbar bilgisi sağda ekip seçimi ve not olsun kartın solunda öncelik renginde bir çizgi olsun telefonda alt alta insin
+
+saha şefinin iş kartı ve ihbar fotoğrafı ile kanıt fotoğrafının sayfayı taşırmadan düzgün görünmesi için css verir misin

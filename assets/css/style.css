@@ -47,7 +47,7 @@ img { max-width: 100%; }
     top: 0;
     z-index: 50;
 }
-.ust-bar-ic { display: flex; align-items: center; gap: 24px; height: 68px; }
+.ust-bar-ic { display: flex; align-items: center; gap: 20px; height: 68px; }
 
 .logo { display: flex; align-items: center; gap: 10px; color: var(--yazi); }
 .logo:hover { text-decoration: none; }
@@ -57,6 +57,7 @@ img { max-width: 100%; }
 
 .ana-menu { display: flex; align-items: center; gap: 4px; flex: 1; }
 .ana-menu > a, .menu-hesap > a:not(.buton) {
+    white-space: nowrap;
     padding: 8px 12px;
     border-radius: 8px;
     color: #374151;
@@ -387,6 +388,13 @@ textarea { resize: vertical; min-height: 110px; }
 .alt-bar-alt { border-top: 1px solid #1e293b; padding: 14px 0; font-size: 13px; color: #94a3b8; }
 
 /* ---------- Mobil ---------- */
+/* Menü kalabalıklaşınca sığması için */
+.ust-bar .kapsayici { max-width: 1320px; }
+@media (max-width: 1280px) {
+    .ana-menu > a { padding: 8px 8px; font-size: 15px; }
+    .logo small, .menu-kullanici > span:last-child { display: none; }
+}
+
 @media (max-width: 900px) {
     .vitrin-ic, .izgara-3, .izgara-4, .alt-bar-ic { grid-template-columns: 1fr 1fr; }
     .vitrin-ic, .duzen-sol, .duzen-sag { grid-template-columns: 1fr; }
@@ -628,6 +636,36 @@ textarea { resize: vertical; min-height: 110px; }
 .harita-baslik { display: block; margin: 2px 0 6px; font-size: 15px; }
 .harita-link { display: block; margin-top: 8px; }
 
+/* Mahallem: aylık çalışma takvimi */
+.mahalle-sec { display: flex; gap: 8px; align-items: flex-end; flex-wrap: wrap; }
+.mahalle-sec .form-satir { margin: 0; min-width: 160px; }
+.mahalle-sec label { color: #fff; font-size: 13px; }
+.takvim { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.takvim-gun-adi { text-align: center; font-size: 12px; font-weight: 600; color: var(--yazi-soluk); padding: 4px 0; }
+.takvim-gun { min-height: 78px; border: 1px solid var(--cizgi); border-radius: 6px; padding: 4px; font-size: 12px; background: #fff; overflow: hidden; }
+.takvim-gun.bos { background: transparent; border: 0; }
+.takvim-gun.bugun { border-color: var(--ana); box-shadow: inset 0 0 0 1px var(--ana); }
+.takvim-gun > span { font-weight: 600; }
+.takvim-is { display: block; margin-top: 3px; padding: 1px 4px; border-radius: 4px; font-style: normal; font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.takvim-plan { background: var(--ana-acik); color: var(--ana); }
+.takvim-bitti { background: #dcfce7; color: #166534; }
+
+/* Ekip sevk ve iş emirleri */
+.sevk-karti { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: center; border-left: 4px solid var(--renk); }
+.sevk-karti h3 { margin: 4px 0 8px; }
+.sevk-karti label { font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px; }
+.sevk-satir { display: flex; gap: 8px; margin-bottom: 8px; }
+.sevk-satir select { flex: 1; }
+.sevk-karti input[type=text] { width: 100%; }
+.is-karti h3 { margin: 4px 0 0; }
+.is-foto { max-width: 100%; max-height: 220px; border-radius: 8px; margin-top: 10px; }
+.kanit-foto { display: block; max-width: 100%; max-height: 140px; border-radius: 8px; margin-top: 6px; }
+@media (max-width: 900px) { .sevk-karti { grid-template-columns: 1fr; } }
+
+/* Kategori yönetimi */
+.renk-kutu { display: inline-block; width: 14px; height: 14px; border-radius: 4px; vertical-align: middle; margin-right: 6px; }
+input[type=color] { width: 60px; height: 40px; padding: 2px; border: 1px solid var(--cizgi); border-radius: 8px; background: #fff; }
+
 .mesaj-karti.okunmamis { border-left: 4px solid var(--vurgu); }
 .mesaj-karti p { white-space: pre-line; }
 
@@ -639,6 +677,8 @@ textarea { resize: vertical; min-height: 110px; }
     .harita-buyuk { height: 420px; }
 }
 @media (max-width: 600px) {
+    .takvim-gun { min-height: 48px; }
+    .takvim-is { font-size: 0; height: 6px; padding: 0; }
     .secim-kartlari { grid-template-columns: 1fr; }
     .cubuk-satir { grid-template-columns: 100px 1fr 30px; }
     .filtre-cubugu .form-satir { min-width: 100%; }
