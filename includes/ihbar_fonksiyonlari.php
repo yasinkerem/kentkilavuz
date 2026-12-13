@@ -41,6 +41,84 @@ function foto_yukle($dosya, &$hata)
     return $yeni_ad;
 }
 
+define('AZAMI_FOTO', 5);
+
+// Bir ihbarın fotoğrafları (sıralı)
+function ihbar_fotolari($ihbar_id)
+{
+    return satirlar_getir("SELECT * FROM ihbar_fotolari WHERE ihbar_id = ? ORDER BY sira, id", [$ihbar_id]);
+}
+
+// $_FILES['foto'] çoklu seçimini tek tek dosya dizisine çevirir, boş alanları atlar
+function yuklenen_dosyalar($anahtar)
+{
+    $liste = [];
+    if (empty($_FILES[$anahtar]['name'])) {
+        return $liste;
+    }
+    $adlar = (array) $_FILES[$anahtar]['name'];
+    foreach ($adlar as $i => $ad) {
+        if ($ad === '' || $_FILES[$anahtar]['error'][$i] == UPLOAD_ERR_NO_FILE) {
+            continue;
+        }
+        $liste[] = [
+            'name' => $ad,
+            'tmp_name' => $_FILES[$anahtar]['tmp_name'][$i],
+            'size' => $_FILES[$anahtar]['size'][$i],
+            'error' => $_FILES[$anahtar]['error'][$i],
+        ];
+    }
+    return $liste;
+}
+
+// Birden fazla fotoğrafı yükler. Biri hata verirse yüklenenler silinir ve false döner.
+function fotolari_yukle($dosyalar, &$hata)
+{
+    $yollar = [];
+    foreach ($dosyalar as $dosya) {
+        $yol = foto_yukle($dosya, $hata);
+        if ($yol === false) {
+            foreach ($yollar as $y) {
+                foto_sil($y);
+            }
+            return false;
+        }
+        $yollar[] = $yol;
+    }
+    return $yollar;
+}
+
+// ihbar_fotolari tablosuna yeni fotoğrafları ekler
+function fotolari_kaydet($ihbar_id, $yollar)
+{
+    $sira = (int) deger_getir("SELECT COALESCE(MAX(sira), 0) FROM ihbar_fotolari WHERE ihbar_id = ?", [$ihbar_id]);
+    foreach ($yollar as $yol) {
+        $sira++;
+        sorgu("INSERT INTO ihbar_fotolari (ihbar_id, yol, sira) VALUES (?, ?, ?)", [$ihbar_id, $yol, $sira]);
+    }
+    kapak_foto_guncelle($ihbar_id);
+}
+
+// ihbarlar.foto sütunu ilk fotoğrafı (kapak) tutar; listeler ve harita bunu kullanır
+function kapak_foto_guncelle($ihbar_id)
+{
+    $ilk = deger_getir("SELECT yol FROM ihbar_fotolari WHERE ihbar_id = ? ORDER BY sira, id LIMIT 1", [$ihbar_id]);
+    sorgu("UPDATE ihbarlar SET foto = ? WHERE id = ?", [$ilk ?: null, $ihbar_id]);
+}
+
+// Çözüm onaylanınca ihbar sahibine KentPuan verilir (yalnızca bir kez): fotoğraflı 50, fotoğrafsız 10, artı 100 çözüm bonusu
+function cozum_puani_ver($ihbar_id)
+{
+    $ihbar = satir_getir("SELECT kullanici_id, foto, puan_verildi FROM ihbarlar WHERE id = ?", [$ihbar_id]);
+    if (!$ihbar || $ihbar['puan_verildi']) {
+        return 0;
+    }
+    $puan = ($ihbar['foto'] ? 50 : 10) + 100;
+    sorgu("UPDATE kullanicilar SET kent_puan = kent_puan + ? WHERE id = ?", [$puan, $ihbar['kullanici_id']]);
+    sorgu("UPDATE ihbarlar SET puan_verildi = 1 WHERE id = ?", [$ihbar_id]);
+    return $puan;
+}
+
 function foto_sil($yol)
 {
     if ($yol && file_exists(__DIR__ . '/../' . $yol)) {

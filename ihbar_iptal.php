@@ -12,12 +12,11 @@ $ihbar = satir_getir("SELECT * FROM ihbarlar WHERE id = ? AND kullanici_id = ?",
 
 if (!$ihbar) {
     mesaj_ekle('hata', 'İhbar bulunamadı.');
-} elseif ($ihbar['durum'] != 'Bekliyor') {
+} elseif (!in_array($ihbar['durum'], ['Onay Bekliyor', 'Bekliyor'])) {
     mesaj_ekle('hata', 'Yalnızca bekleyen ihbarlar iptal edilebilir.');
 } else {
     sorgu("UPDATE ihbarlar SET durum = 'İptal', guncelleme_tarihi = NOW() WHERE id = ?", [$id]);
-    $puan = $ihbar['foto'] ? 50 : 10;
-    sorgu("UPDATE kullanicilar SET kent_puan = GREATEST(kent_puan - ?, 0) WHERE id = ?", [$puan, $oturum['id']]);
+    // Puan çözüm onayında verildiği için iptalde geri alınacak puan yoktur
     mesaj_ekle('basari', $ihbar['takip_no'] . ' numaralı ihbarınız iptal edildi.');
 }
 

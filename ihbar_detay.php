@@ -27,33 +27,92 @@ if (!$ihbar || !ihbar_sayfasini_gorebilir_mi($ihbar, $oturum)) {
     exit;
 }
 
-$durumlar = ['Bekliyor', 'Ekip Yolda', 'Çalışılıyor', 'Çözüldü', 'İptal'];
+$durumlar = ['Bekliyor', 'İptal'];
 $hatalar = [];
 
-// Operatör ve yönetici ihbarın durumunu değiştirebilir
+// Operatör ve yönetici: ihbar onayı, çözüm onayı ve (bekleyen ihbar için) durum değişikliği.
+// Ekip sevki sevk.php'den, çözüm kanıtı saha şefinin iş emirlerinden gelir.
 if ($_SERVER['REQUEST_METHOD'] == 'POST' && $personel_mi) {
-    $yeni_durum = $_POST['durum'] ?? '';
+    $islem = $_POST['islem'] ?? 'durum';
     $not = trim($_POST['not'] ?? '');
 
-    if (!in_array($yeni_durum, $durumlar)) {
-        $hatalar[] = 'Geçerli bir durum seçin.';
-    } elseif ($yeni_durum == 'Çözüldü' && !deger_getir("SELECT COUNT(*) FROM sevkler WHERE ihbar_id = ?", [$id])) {
-        $hatalar[] = 'Ekip atanmamış bir ihbar "Çözüldü" olarak kapatılamaz.';
-    } elseif ($yeni_durum == $ihbar['durum'] && $not == '') {
-        $hatalar[] = 'Durum zaten "' . $yeni_durum . '". Değiştirmek için farklı bir durum seçin ya da not yazın.';
-    }
-
-    if (count($hatalar) == 0) {
-        $cozum_tarihi = $yeni_durum == 'Çözüldü' ? date('Y-m-d H:i:s') : null;
-        sorgu(
-            "UPDATE ihbarlar SET durum = ?, cozum_tarihi = ?, guncelleme_tarihi = NOW() WHERE id = ?",
-            [$yeni_durum, $cozum_tarihi, $id]
-        );
-        if ($not != '') {
-            sorgu("INSERT INTO yorumlar (ihbar_id, kullanici_id, metin) VALUES (?, ?, ?)", [$id, $oturum['id'], $not]);
+    if ($islem == 'onayla') {
+        if ($ihbar['durum'] != 'Onay Bekliyor') {
+            $hatalar[] = 'Bu ihbar onay beklemiyor.';
+        } else {
+            sorgu("UPDATE ihbarlar SET durum = 'Bekliyor', inceleme_notu = NULL, guncelleme_tarihi = NOW() WHERE id = ?", [$id]);
+            mesaj_ekle('basari', $ihbar['takip_no'] . ' onaylandı, artık herkese açık listede görünüyor. Ekip sevk edebilirsiniz.');
+            yonlendir('ihbar_detay.php?id=' . $id);
         }
-        mesaj_ekle('basari', 'İhbar durumu "' . $yeni_durum . '" olarak güncellendi.');
-        yonlendir('ihbar_detay.php?id=' . $id);
+    } elseif ($islem == 'reddet') {
+        if ($ihbar['durum'] != 'Onay Bekliyor') {
+            $hatalar[] = 'Bu ihbar onay beklemiyor.';
+        } elseif (mb_strlen($not) < 5) {
+            $hatalar[] = 'Reddetme nedenini en az 5 karakterle yazın.';
+        } else {
+            sorgu("UPDATE ihbarlar SET durum = 'İptal', inceleme_notu = ?, guncelleme_tarihi = NOW() WHERE id = ?", [$not, $id]);
+            mesaj_ekle('basari', $ihbar['takip_no'] . ' reddedildi (iptal edildi).');
+            yonlendir('ihbar_detay.php?id=' . $id);
+        }
+    } elseif ($islem == 'cozum_onayla') {
+        if ($ihbar['durum'] != 'Çözüm Onayı Bekliyor') {
+            $hatalar[] = 'Bu ihbarın çözümü onay beklemiyor.';
+        } else {
+            mysqli_begin_transaction($baglanti);
+            try {
+                sorgu("UPDATE ihbarlar SET durum = 'Çözüldü', cozum_tarihi = NOW(), inceleme_notu = NULL, guncelleme_tarihi = NOW() WHERE id = ?", [$id]);
+                $puan = cozum_puani_ver($id);
+                mysqli_commit($baglanti);
+                mesaj_ekle('basari', 'Çözüm onaylandı, ihbar "Çözüldü" oldu. Vatandaşa ' . $puan . ' KentPuan verildi.');
+                yonlendir('ihbar_detay.php?id=' . $id);
+            } catch (mysqli_sql_exception $hata) {
+                mysqli_rollback($baglanti);
+                $hatalar[] = 'Çözüm onaylanamadı, işlem geri alındı.';
+            }
+        }
+    } elseif ($islem == 'cozum_reddet') {
+        if ($ihbar['durum'] != 'Çözüm Onayı Bekliyor') {
+            $hatalar[] = 'Bu ihbarın çözümü onay beklemiyor.';
+        } elseif (mb_strlen($not) < 5) {
+            $hatalar[] = 'Çözümü neden kabul etmediğinizi en az 5 karakterle yazın.';
+        } else {
+            $son_sevk = satir_getir("SELECT id, ekip_id FROM sevkler WHERE ihbar_id = ? AND tamamlandi = 1 ORDER BY tamamlanma_tarihi DESC, id DESC LIMIT 1", [$id]);
+            mysqli_begin_transaction($baglanti);
+            try {
+                if ($son_sevk) {
+                    sorgu("UPDATE sevkler SET tamamlandi = 0, tamamlanma_tarihi = NULL WHERE id = ?", [$son_sevk['id']]);
+                    sorgu("UPDATE ekipler SET durum = 'Görevde' WHERE id = ?", [$son_sevk['ekip_id']]);
+                }
+                sorgu("UPDATE ihbarlar SET durum = 'Çalışılıyor', inceleme_notu = ?, guncelleme_tarihi = NOW() WHERE id = ?", [$not, $id]);
+                mysqli_commit($baglanti);
+                mesaj_ekle('basari', 'Çözüm kabul edilmedi, iş saha şefine geri gönderildi.');
+                yonlendir('ihbar_detay.php?id=' . $id);
+            } catch (mysqli_sql_exception $hata) {
+                mysqli_rollback($baglanti);
+                $hatalar[] = 'İşlem yapılamadı, geri alındı.';
+            }
+        }
+    } else {
+        $yeni_durum = $_POST['durum'] ?? '';
+        if (!in_array($yeni_durum, $durumlar)) {
+            $hatalar[] = 'Geçerli bir durum seçin.';
+        } elseif ($yeni_durum != $ihbar['durum'] && $ihbar['durum'] != 'Bekliyor' && !($ihbar['durum'] == 'İptal' && $yeni_durum == 'Bekliyor')) {
+            $hatalar[] = 'Bu ihbarın durumu buradan değiştirilemez. Onay ve çözüm işlemleri için ilgili düğmeleri kullanın.';
+        } elseif ($yeni_durum == $ihbar['durum'] && $not == '') {
+            $hatalar[] = 'Durum zaten "' . $yeni_durum . '". Değiştirmek için farklı bir durum seçin ya da not yazın.';
+        }
+
+        if (count($hatalar) == 0) {
+            sorgu(
+                "UPDATE ihbarlar SET durum = ?, cozum_tarihi = NULL, guncelleme_tarihi = NOW() WHERE id = ?",
+                [$yeni_durum, $id]
+            );
+            if ($not != '') {
+                sorgu("INSERT INTO yorumlar (ihbar_id, kullanici_id, metin, durum) VALUES (?, ?, ?, 'Yayında')", [$id, $oturum['id'], $not]);
+            }
+            mesaj_ekle('basari', 'İhbar durumu "' . $yeni_durum . '" olarak güncellendi.');
+            yonlendir('ihbar_detay.php?id=' . $id);
+        }
     }
 }
 
@@ -71,8 +130,10 @@ $baskasinin_ihbari = $oturum['rol'] == 'vatandas' && $oturum['id'] != $ihbar['ku
 
 $destek_sayisi = deger_getir("SELECT COUNT(*) FROM destekler WHERE ihbar_id = ?", [$id]);
 
-$adimlar = ['Bekliyor', 'Ekip Yolda', 'Çalışılıyor', 'Çözüldü'];
-$simdiki_adim = array_search($ihbar['durum'], $adimlar);
+$adimlar = ['Onay Bekliyor', 'Bekliyor', 'Ekip Yolda', 'Çalışılıyor', 'Çözüldü'];
+$adim_durumu = $ihbar['durum'] == 'Çözüm Onayı Bekliyor' ? 'Çalışılıyor' : $ihbar['durum'];
+$simdiki_adim = array_search($adim_durumu, $adimlar);
+$fotolar = ihbar_fotolari($id);
 
 $sayfa_basligi = $ihbar['takip_no'];
 $aktif_sayfa = $oturum['rol'] == 'vatandas' ? 'ihbarlarim' : 'ihbarlar';
@@ -88,7 +149,7 @@ require 'includes/header.php';
             <p style="margin-bottom:4px"><?= e($ihbar['takip_no']) ?> · <?= e($ihbar['kategori']) ?></p>
             <h1><?= e($ihbar['baslik']) ?></h1>
         </div>
-        <?php if ($oturum['id'] == $ihbar['kullanici_id'] && $ihbar['durum'] == 'Bekliyor'): ?>
+        <?php if ($oturum['id'] == $ihbar['kullanici_id'] && in_array($ihbar['durum'], ['Onay Bekliyor', 'Bekliyor'])): ?>
             <div class="islemler">
                 <a href="ihbar_duzenle.php?id=<?= $id ?>" class="buton buton-beyaz"><?= ikon('duzenle', 16) ?> Düzenle</a>
                 <form action="ihbar_iptal.php" method="post" data-onay="Bu ihbarı iptal etmek istediğinize emin misiniz?">
@@ -107,8 +168,12 @@ require 'includes/header.php';
     <div class="izgara duzen-sag">
         <div>
             <div class="kart bosluk-alt">
-                <?php if ($ihbar['foto']): ?>
-                    <img src="<?= e($ihbar['foto']) ?>" alt="İhbar fotoğrafı" class="detay-foto">
+                <?php if (count($fotolar) > 0): ?>
+                    <div class="foto-galeri <?= count($fotolar) == 1 ? 'tek' : '' ?>">
+                        <?php foreach ($fotolar as $f): ?>
+                            <a href="<?= e($f['yol']) ?>" target="_blank"><img src="<?= e($f['yol']) ?>" alt="İhbar fotoğrafı"></a>
+                        <?php endforeach; ?>
+                    </div>
                 <?php else: ?>
                     <div class="foto-yok"><span><?= ikon('kamera', 22) ?> Fotoğraf eklenmemiş</span></div>
                 <?php endif; ?>
@@ -118,6 +183,15 @@ require 'includes/header.php';
                     <span class="kucuk-bilgi"><span><?= ikon('kisiler', 14) ?> <?= $destek_sayisi ?> kişi destekledi</span></span>
                 </div>
 
+                <?php if ($ihbar['durum'] == 'Onay Bekliyor'): ?>
+                    <div class="uyari uyari-bilgi" style="margin:20px 0 0">Bu ihbar operatör onayını bekliyor. Onaylanınca herkese açık listede görünür.</div>
+                <?php elseif ($ihbar['durum'] == 'Çözüm Onayı Bekliyor'): ?>
+                    <div class="uyari uyari-bilgi" style="margin:20px 0 0">Saha ekibi çözümü bildirdi, operatör incelemesi bekleniyor.</div>
+                <?php endif; ?>
+                <?php $not_gorebilir = ($ihbar['durum'] == 'Çalışılıyor' && $oturum['rol'] != 'vatandas') || ($ihbar['durum'] == 'İptal' && ($personel_mi || $oturum['id'] == $ihbar['kullanici_id'])); ?>
+                <?php if ($ihbar['inceleme_notu'] && $not_gorebilir): ?>
+                    <div class="uyari uyari-hata" style="margin:20px 0 0"><strong>Operatör notu:</strong> <?= e($ihbar['inceleme_notu']) ?></div>
+                <?php endif; ?>
                 <?php if ($ihbar['durum'] == 'İptal'): ?>
                     <div class="uyari uyari-bilgi" style="margin:20px 0 0">Bu ihbar iptal edilmiştir.</div>
                 <?php else: ?>
@@ -143,13 +217,51 @@ require 'includes/header.php';
         </div>
 
         <aside>
-            <?php if ($oturum['rol'] == 'vatandas' && $ihbar['durum'] != 'İptal'): ?>
+            <?php if ($oturum['rol'] == 'vatandas' && !in_array($ihbar['durum'], ['İptal', 'Onay Bekliyor'])): ?>
                 <?php require 'includes/destek_kutusu.php'; ?>
             <?php endif; ?>
 
-            <?php if ($personel_mi): ?>
+            <?php if ($personel_mi && $ihbar['durum'] == 'Onay Bekliyor'): ?>
+                <form class="kart onay-kutu bosluk-alt" method="post">
+                    <h3>İhbar onayı</h3>
+                    <small style="display:block;margin-bottom:10px;color:var(--yazi-soluk)">Onaylanan ihbar herkese açık listede görünür ve ekip sevk edilebilir. Reddedilen ihbar iptal edilir.</small>
+                    <div class="form-satir">
+                        <label for="not-onay">Ret nedeni <small>(yalnızca reddederken zorunlu)</small></label>
+                        <textarea id="not-onay" name="not" rows="2" style="min-height:60px"></textarea>
+                    </div>
+                    <div class="islemler">
+                        <button type="submit" name="islem" value="onayla" class="buton">Onayla</button>
+                        <button type="submit" name="islem" value="reddet" class="buton buton-tehlike" data-onay="Bu ihbar reddedilip iptal edilsin mi?">Reddet</button>
+                    </div>
+                </form>
+            <?php endif; ?>
+            <?php if ($personel_mi && $ihbar['durum'] == 'Çözüm Onayı Bekliyor'): ?>
+                <form class="kart onay-kutu bosluk-alt" method="post">
+                    <h3>Çözüm onayı</h3>
+                    <small style="display:block;margin-bottom:10px;color:var(--yazi-soluk)">Saha ekibinin çözüm notunu ve kanıt fotoğrafını aşağıdaki "Saha ekibi" bölümünde inceleyin. Onaylarsanız ihbar "Çözüldü" olur ve vatandaşa KentPuan verilir.</small>
+                    <div class="form-satir">
+                        <label for="not-cozum">Not <small>(yalnızca geri gönderirken zorunlu)</small></label>
+                        <textarea id="not-cozum" name="not" rows="2" style="min-height:60px"></textarea>
+                    </div>
+                    <div class="islemler">
+                        <button type="submit" name="islem" value="cozum_onayla" class="buton">Çözümü Onayla</button>
+                        <button type="submit" name="islem" value="cozum_reddet" class="buton buton-tehlike" data-onay="Çözüm kabul edilmeyip iş sahaya geri gönderilsin mi?">Geri Gönder</button>
+                    </div>
+                </form>
+            <?php endif; ?>
+            <?php if ($personel_mi && $ihbar['durum'] == 'Bekliyor'): ?>
+                <a href="sevk.php#ihbar-<?= $id ?>" class="buton buton-vurgu buton-tam bosluk-alt"><?= ikon('kamyon', 18) ?> Ekip Sevk Et</a>
+            <?php endif; ?>
+            <?php if ($personel_mi && $ihbar['oncelik'] == 'Acil' && in_array($ihbar['durum'], ['Bekliyor', 'Ekip Yolda', 'Çalışılıyor', 'Çözüm Onayı Bekliyor'])): ?>
+                <a href="acil_durum.php?ihbar_id=<?= $id ?>" class="buton buton-tehlike buton-tam bosluk-alt"><?= ikon('uyari', 18) ?> Acil Uyarı Başlat</a>
+            <?php endif; ?>
+            <?php if (ihbari_gorebilir_mi($ihbar, $oturum)): ?>
+                <a href="tutanak.php?id=<?= $id ?>" class="buton buton-gri buton-tam bosluk-alt"><?= ikon('liste', 18) ?> Tutanak (yazdır)</a>
+            <?php endif; ?>
+            <?php if ($personel_mi && in_array($ihbar['durum'], ['Bekliyor', 'İptal'])): ?>
                 <form class="kart bosluk-alt" method="post">
                     <h3>Durumu güncelle</h3>
+                    <small style="display:block;margin-bottom:10px;color:var(--yazi-soluk)">Bekleyen ihbar iptal edilebilir. Ekip sevki ve çözüm onayı ilgili bölümlerden yapılır.</small>
                     <div class="form-satir">
                         <label for="durum">Yeni durum</label>
                         <select id="durum" name="durum">
@@ -210,6 +322,9 @@ require 'includes/header.php';
                             <?php if ($s['sevk_notu']): ?><p><?= e($s['sevk_notu']) ?></p><?php endif; ?>
                             <?php if ($s['tamamlandi']): ?>
                                 <p style="color:#166534"><?= ikon('onay', 14) ?> <?= e($s['cozum_notu']) ?></p>
+                                <?php if ($s['kanit_foto']): ?>
+                                    <a href="<?= e($s['kanit_foto']) ?>" target="_blank"><img src="<?= e($s['kanit_foto']) ?>" alt="Kanıt fotoğrafı" class="kanit-foto"></a>
+                                <?php endif; ?>
                             <?php endif; ?>
                         </div>
                     </div>

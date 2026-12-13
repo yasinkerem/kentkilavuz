@@ -63,18 +63,21 @@ $oncelikler = ['Düşük' => 'dusuk', 'Normal' => 'normal', 'Yüksek' => 'yuksek
         <?php require __DIR__ . '/konum_secici.php'; ?>
 
         <div class="form-satir">
-            <label for="foto">Fotoğraf <small>(isteğe bağlı, JPG/PNG/WEBP, en fazla 2 MB)</small></label>
+            <?php $mevcut_fotolar = $mevcut_fotolar ?? []; $kalan_hak = AZAMI_FOTO - count($mevcut_fotolar); ?>
+            <label for="foto">Fotoğraflar <small>(isteğe bağlı, en fazla <?= AZAMI_FOTO ?> adet, JPG/PNG/WEBP, her biri en fazla 2 MB)</small></label>
+            <?php foreach ($mevcut_fotolar as $mf): ?>
+                <div class="mevcut-foto">
+                    <img src="<?= e($mf['yol']) ?>" alt="Mevcut fotoğraf">
+                    <label class="onay-kutusu"><input type="checkbox" name="foto_kaldir[]" value="<?= $mf['id'] ?>"> Kaldır</label>
+                </div>
+            <?php endforeach; ?>
             <div class="dosya-alani">
                 <?= ikon('kamera', 28) ?>
-                <div>Sorunu gösteren bir fotoğraf ekleyin</div>
-                <input type="file" id="foto" name="foto" accept="image/jpeg,image/png,image/webp">
-                <img id="foto-onizleme" alt="Önizleme" <?= !empty($form['foto']) ? 'src="' . e($form['foto']) . '"' : 'hidden' ?>>
+                <div>Sorunu gösteren fotoğrafları ekleyin (birden fazla seçebilirsiniz)</div>
+                <input type="file" id="foto" name="foto[]" multiple data-azami="<?= max($kalan_hak, 0) ?>" accept="image/jpeg,image/png,image/webp">
+                <div id="foto-onizleme-listesi"></div>
             </div>
-            <?php if (!empty($form['foto'])): ?>
-                <label class="onay-kutusu" style="margin-top:8px">
-                    <input type="checkbox" name="foto_kaldir"> Mevcut fotoğrafı kaldır
-                </label>
-            <?php endif; ?>
+        </div>
         </div>
     </div>
 

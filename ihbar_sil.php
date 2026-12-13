@@ -14,7 +14,11 @@ if (!$ihbar) {
     mesaj_ekle('hata', 'Silinecek ihbar bulunamadı.');
 } else {
     // Sevk, destek ve yorum kayıtları ON DELETE CASCADE ile birlikte silinir
+    $fotolar = ihbar_fotolari($id);
     sorgu("DELETE FROM ihbarlar WHERE id = ?", [$id]);
+    foreach ($fotolar as $f) {
+        foto_sil($f['yol']);
+    }
     foto_sil($ihbar['foto']);
     mesaj_ekle('basari', $ihbar['takip_no'] . ' numaralı ihbar silindi.');
 }

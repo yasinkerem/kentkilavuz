@@ -20,31 +20,36 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         $yakin_ihbar = yakindaki_acik_ihbar($form['kategori_id'], $form['enlem'], $form['boylam']);
     }
 
-    $foto = null;
-    if (count($hatalar) == 0 && !$yakin_ihbar && !empty($_FILES['foto']['name'])) {
-        $foto_hatasi = '';
-        $foto = foto_yukle($_FILES['foto'], $foto_hatasi);
-        if ($foto === false) {
-            $hatalar[] = $foto_hatasi;
+    $yollar = [];
+    if (count($hatalar) == 0 && !$yakin_ihbar) {
+        $dosyalar = yuklenen_dosyalar('foto');
+        if (count($dosyalar) > AZAMI_FOTO) {
+            $hatalar[] = 'En fazla ' . AZAMI_FOTO . ' fotoğraf ekleyebilirsiniz.';
+        } elseif (count($dosyalar) > 0) {
+            $foto_hatasi = '';
+            $yollar = fotolari_yukle($dosyalar, $foto_hatasi);
+            if ($yollar === false) {
+                $yollar = [];
+                $hatalar[] = $foto_hatasi;
+            }
         }
     }
 
     if (count($hatalar) == 0 && !$yakin_ihbar) {
         $takip_no = takip_no_uret();
 
+        // Yeni ihbar "Onay Bekliyor" durumunda açılır, operatör onaylayınca yayına girer
         sorgu(
-            "INSERT INTO ihbarlar (takip_no, kullanici_id, kategori_id, mahalle_id, baslik, aciklama, adres, enlem, boylam, foto, oncelik)
-             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            "INSERT INTO ihbarlar (takip_no, kullanici_id, kategori_id, mahalle_id, baslik, aciklama, adres, enlem, boylam, oncelik, durum)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'Onay Bekliyor')",
             [$takip_no, $oturum['id'], $form['kategori_id'], $form['mahalle_id'], $form['baslik'],
-             $form['aciklama'], $form['adres'], $form['enlem'], $form['boylam'], $foto, $form['oncelik']]
+             $form['aciklama'], $form['adres'], $form['enlem'], $form['boylam'], $form['oncelik']]
         );
         $yeni_id = mysqli_insert_id($baglanti);
+        fotolari_kaydet($yeni_id, $yollar);
 
-        // Fotoğraflı ihbar 50, fotoğrafsız ihbar 10 KentPuan kazandırır
-        $puan = $foto ? 50 : 10;
-        sorgu("UPDATE kullanicilar SET kent_puan = kent_puan + ? WHERE id = ?", [$puan, $oturum['id']]);
-
-        mesaj_ekle('basari', 'İhbarınız alındı. Takip numaranız: ' . $takip_no . ' (+' . $puan . ' KentPuan)');
+        // KentPuan burada verilmez: ihbar çözülüp operatör onaylayınca eklenir
+        mesaj_ekle('basari', 'İhbarınız alındı ve operatör onayına gönderildi. Takip numaranız: ' . $takip_no . '. Onaylanınca yayına girer, çözülünce KentPuan kazanırsınız.');
         yonlendir('ihbar_detay.php?id=' . $yeni_id);
     }
 }

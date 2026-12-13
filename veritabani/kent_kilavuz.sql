@@ -53,13 +53,23 @@ CREATE TABLE ihbarlar (
     boylam DECIMAL(9,6) NOT NULL,
     foto VARCHAR(255) NULL,
     oncelik ENUM('Düşük', 'Normal', 'Yüksek', 'Acil') NOT NULL DEFAULT 'Normal',
-    durum ENUM('Bekliyor', 'Ekip Yolda', 'Çalışılıyor', 'Çözüldü', 'İptal') NOT NULL DEFAULT 'Bekliyor',
+    durum ENUM('Onay Bekliyor', 'Bekliyor', 'Ekip Yolda', 'Çalışılıyor', 'Çözüm Onayı Bekliyor', 'Çözüldü', 'İptal') NOT NULL DEFAULT 'Onay Bekliyor',
+    inceleme_notu VARCHAR(255) NULL,
+    puan_verildi TINYINT(1) NOT NULL DEFAULT 0,
     olusturma_tarihi DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     guncelleme_tarihi DATETIME NULL,
     cozum_tarihi DATETIME NULL,
     FOREIGN KEY (kullanici_id) REFERENCES kullanicilar(id),
     FOREIGN KEY (kategori_id) REFERENCES kategoriler(id) ON DELETE RESTRICT,
     FOREIGN KEY (mahalle_id) REFERENCES mahalleler(id)
+) ENGINE=InnoDB;
+
+CREATE TABLE ihbar_fotolari (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    ihbar_id INT NOT NULL,
+    yol VARCHAR(255) NOT NULL,
+    sira TINYINT NOT NULL DEFAULT 1,
+    FOREIGN KEY (ihbar_id) REFERENCES ihbarlar(id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
 CREATE TABLE ekipler (
@@ -106,6 +116,7 @@ CREATE TABLE yorumlar (
     ihbar_id INT NOT NULL,
     kullanici_id INT NOT NULL,
     metin TEXT NOT NULL,
+    durum ENUM('Onay Bekliyor', 'Yayında', 'Reddedildi') NOT NULL DEFAULT 'Onay Bekliyor',
     tarih DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (ihbar_id) REFERENCES ihbarlar(id) ON DELETE CASCADE,
     FOREIGN KEY (kullanici_id) REFERENCES kullanicilar(id) ON DELETE CASCADE
@@ -162,9 +173,7 @@ INSERT INTO mahalleler (id, ilce, ad, enlem, boylam, nufus) VALUES
 (7, 'Yunusemre', 'Güzelyurt', 38.628000, 27.389000, 15600),
 (8, 'Yunusemre', 'Laleli', 38.621500, 27.401000, 9870),
 (9, 'Yunusemre', 'Uncubozköy', 38.609000, 27.397000, 18250),
-(10, 'Yunusemre', 'Kuyualan', 38.623000, 27.383000, 11400),
-(11, 'Turgutlu', 'Ergenekon', 38.499000, 27.708000, 12100),
-(12, 'Turgutlu', 'Şehitler', 38.496000, 27.701000, 8900);
+(10, 'Yunusemre', 'Kuyualan', 38.623000, 27.383000, 11400);
 
 INSERT INTO kullanicilar (id, ad_soyad, eposta, telefon, parola, rol, mahalle_id, kent_puan, kayit_tarihi) VALUES
 (1, 'Fadime Ersöz', 'admin@kentkilavuz.com', '05551110001', '$2y$10$P01H6Z/q/88XkcJYmaCpauQ9n2lGPHySuL5fx5vxI4CJEFgOT0.sO', 'admin', 1, 0, '2026-10-01 09:00:00'),
@@ -203,7 +212,7 @@ INSERT INTO ihbarlar (id, takip_no, kullanici_id, kategori_id, mahalle_id, basli
 (9, 'KK-2026-0009', 7, 3, 8, 'Devrilmek üzere olan ağaç', 'Dün akşamki rüzgardan sonra ağaç evlerin tarafına doğru yattı.', 'Laleli Parkı kuzey girişi', 38.621900, 27.401500, 'Yüksek', 'Bekliyor', '2026-10-31 07:50:00', NULL),
 (10, 'KK-2026-0010', 5, 4, 9, 'Trafo yanında sarkan kablo', 'Trafonun yanındaki direkten kablo sarkıyor, yerden yaklaşık bir metre yukarıda.', 'Uncubozköy Sağlık Ocağı yanı', 38.609400, 27.397600, 'Acil', 'Bekliyor', '2026-10-31 09:15:00', NULL),
 (11, 'KK-2026-0011', 6, 5, 3, 'Pazar sonrası temizlik yapılmadı', 'Pazar kurulan alan akşam temizlenmedi.', 'Anafartalar pazar yeri', 38.612300, 27.425400, 'Normal', 'İptal', '2026-10-12 18:00:00', NULL),
-(12, 'KK-2026-0012', 7, 2, 11, 'Yağmur sonrası yol çöktü', 'Şiddetli yağmurdan sonra yolun kenarı yaklaşık yarım metre çöktü.', 'Ergenekon 5. Sokak', 38.499300, 27.708400, 'Yüksek', 'Çözüldü', '2026-10-10 16:20:00', '2026-10-12 11:45:00');
+(12, 'KK-2026-0012', 7, 2, 4, 'Yağmur sonrası yol çöktü', 'Şiddetli yağmurdan sonra yolun kenarı yaklaşık yarım metre çöktü.', 'Tevfikiye 5. Sokak', 38.610300, 27.433300, 'Yüksek', 'Çözüldü', '2026-10-10 16:20:00', '2026-10-12 11:45:00');
 
 INSERT INTO sevkler (ihbar_id, ekip_id, atayan_id, sevk_notu, cozum_notu, atanma_tarihi, tamamlanma_tarihi, tamamlandi) VALUES
 (1, 1, 2, 'Vana kapatılıp boru değişecek.', NULL, '2026-10-29 09:05:00', NULL, 0),
@@ -213,6 +222,63 @@ INSERT INTO sevkler (ihbar_id, ekip_id, atayan_id, sevk_notu, cozum_notu, atanma
 (7, 5, 2, NULL, 'Konteyner boşaltıldı ve yıkandı.', '2026-10-15 13:00:00', '2026-10-16 10:00:00', 1),
 (12, 2, 2, 'Bölge şeritle kapatılsın.', 'Çöken bölüm dolduruldu ve sıcak asfalt ile kaplandı.', '2026-10-10 17:00:00', '2026-10-12 11:45:00', 1);
 
+-- Geçmiş ihbarlar (raporlardaki analiz grafikleri için)
+INSERT INTO ihbarlar (id, takip_no, kullanici_id, kategori_id, mahalle_id, baslik, aciklama, adres, enlem, boylam, oncelik, durum, olusturma_tarihi, cozum_tarihi) VALUES
+(13, 'KK-2026-0013', 5, 1, 6, 'Su kesintisi', 'Su kesintisi sorunu bildirildi.', 'Ana cadde üzeri', 38.654000, 27.358000, 'Normal', 'Çözüldü', '2026-08-04 07:40:00', '2026-08-04 13:40:00'),
+(14, 'KK-2026-0014', 6, 1, 6, 'Boru sızıntısı', 'Boru sızıntısı sorunu bildirildi.', 'Kavşak yanı', 38.654300, 27.358300, 'Yüksek', 'Çözüldü', '2026-08-27 18:10:00', '2026-08-27 23:10:00'),
+(15, 'KK-2026-0015', 7, 1, 6, 'Rögar taştı', 'Rögar taştı sorunu bildirildi.', 'Okul önü', 38.654600, 27.358600, 'Normal', 'Çözüldü', '2026-09-12 09:25:00', '2026-09-12 16:25:00'),
+(16, 'KK-2026-0016', 5, 1, 6, 'Yolda su birikintisi', 'Yolda su birikintisi sorunu bildirildi.', 'Pazar yeri yanı', 38.654900, 27.358900, 'Düşük', 'Çözüldü', '2026-09-30 21:05:00', '2026-10-01 03:05:00'),
+(17, 'KK-2026-0017', 6, 1, 6, 'Boru sızıntısı', 'Boru sızıntısı sorunu bildirildi.', 'Ana cadde üzeri', 38.655200, 27.358000, 'Normal', 'Çözüldü', '2026-10-08 06:50:00', '2026-10-08 14:50:00'),
+(18, 'KK-2026-0018', 7, 2, 4, 'Asfaltta çukur', 'Asfaltta çukur sorunu bildirildi.', 'Kavşak yanı', 38.610000, 27.433300, 'Yüksek', 'Çözüldü', '2026-07-20 10:30:00', '2026-07-24 10:30:00'),
+(19, 'KK-2026-0019', 5, 2, 4, 'Yol çökmesi', 'Yol çökmesi sorunu bildirildi.', 'Okul önü', 38.610300, 27.433600, 'Normal', 'Çözüldü', '2026-08-15 16:45:00', '2026-08-19 04:45:00'),
+(20, 'KK-2026-0020', 6, 2, 4, 'Asfaltta çukur', 'Asfaltta çukur sorunu bildirildi.', 'Pazar yeri yanı', 38.610600, 27.433900, 'Düşük', 'Çözüldü', '2026-09-05 12:00:00', '2026-09-10 02:00:00'),
+(21, 'KK-2026-0021', 7, 2, 4, 'Kırık kaldırım taşı', 'Kırık kaldırım taşı sorunu bildirildi.', 'Ana cadde üzeri', 38.610900, 27.433000, 'Normal', 'Çözüldü', '2026-10-02 08:20:00', '2026-10-06 02:20:00'),
+(22, 'KK-2026-0022', 5, 4, 1, 'Yanmayan lamba', 'Yanmayan lamba sorunu bildirildi.', 'Kavşak yanı', 38.615400, 27.429200, 'Yüksek', 'Çözüldü', '2026-08-10 19:30:00', '2026-08-12 11:30:00'),
+(23, 'KK-2026-0023', 6, 4, 1, 'Yanmayan lamba', 'Yanmayan lamba sorunu bildirildi.', 'Okul önü', 38.614200, 27.429500, 'Normal', 'Çözüldü', '2026-09-14 20:15:00', '2026-09-17 00:15:00'),
+(24, 'KK-2026-0024', 7, 4, 1, 'Titreyen lamba', 'Titreyen lamba sorunu bildirildi.', 'Pazar yeri yanı', 38.614500, 27.429800, 'Düşük', 'Çözüldü', '2026-10-05 19:50:00', '2026-10-07 07:50:00'),
+(25, 'KK-2026-0025', 5, 5, 9, 'Taşan konteyner', 'Taşan konteyner sorunu bildirildi.', 'Ana cadde üzeri', 38.609600, 27.397000, 'Normal', 'Çözüldü', '2026-08-22 11:10:00', '2026-08-23 05:10:00'),
+(26, 'KK-2026-0026', 6, 5, 9, 'Toplanmayan çöp', 'Toplanmayan çöp sorunu bildirildi.', 'Kavşak yanı', 38.609900, 27.397300, 'Yüksek', 'Çözüldü', '2026-09-20 07:35:00', '2026-09-21 05:35:00'),
+(27, 'KK-2026-0027', 7, 5, 9, 'Taşan konteyner', 'Taşan konteyner sorunu bildirildi.', 'Okul önü', 38.610200, 27.397600, 'Normal', 'Çözüldü', '2026-10-09 13:00:00', '2026-10-10 05:00:00'),
+(28, 'KK-2026-0028', 5, 2, 2, 'Asfaltta çukur', 'Asfaltta çukur sorunu bildirildi.', 'Pazar yeri yanı', 38.619000, 27.437400, 'Düşük', 'Çözüldü', '2026-08-30 15:40:00', '2026-09-03 19:40:00'),
+(29, 'KK-2026-0029', 6, 2, 2, 'Yol çökmesi', 'Yol çökmesi sorunu bildirildi.', 'Ana cadde üzeri', 38.619300, 27.436500, 'Normal', 'Çözüldü', '2026-09-25 09:05:00', '2026-09-29 01:05:00'),
+(30, 'KK-2026-0030', 7, 1, 7, 'Rögar taştı', 'Rögar taştı sorunu bildirildi.', 'Kavşak yanı', 38.628600, 27.389300, 'Yüksek', 'Çözüldü', '2026-09-08 10:50:00', '2026-09-08 16:50:00'),
+(31, 'KK-2026-0031', 5, 1, 7, 'Boru sızıntısı', 'Boru sızıntısı sorunu bildirildi.', 'Okul önü', 38.628900, 27.389600, 'Normal', 'Çözüldü', '2026-10-05 17:25:00', '2026-10-06 00:25:00'),
+(32, 'KK-2026-0032', 6, 3, 8, 'Kuruyan ağaç', 'Kuruyan ağaç sorunu bildirildi.', 'Pazar yeri yanı', 38.622700, 27.401900, 'Düşük', 'Çözüldü', '2026-08-18 14:20:00', '2026-08-21 02:20:00'),
+(33, 'KK-2026-0033', 7, 3, 8, 'Kırık bank', 'Kırık bank sorunu bildirildi.', 'Ana cadde üzeri', 38.621500, 27.401000, 'Normal', 'Çözüldü', '2026-09-27 10:10:00', '2026-09-30 04:10:00'),
+(34, 'KK-2026-0034', 5, 6, 2, 'Kaldırım işgali', 'Kaldırım işgali sorunu bildirildi.', 'Kavşak yanı', 38.619300, 27.436800, 'Yüksek', 'Çözüldü', '2026-07-30 12:30:00', '2026-07-31 00:30:00'),
+(35, 'KK-2026-0035', 6, 5, 10, 'Taşan konteyner', 'Taşan konteyner sorunu bildirildi.', 'Okul önü', 38.623600, 27.383600, 'Normal', 'Çözüldü', '2026-09-02 08:45:00', '2026-09-03 04:45:00'),
+(36, 'KK-2026-0036', 7, 4, 10, 'Yanmayan lamba', 'Yanmayan lamba sorunu bildirildi.', 'Pazar yeri yanı', 38.623900, 27.383900, 'Düşük', 'Çözüldü', '2026-08-05 21:00:00', '2026-08-07 17:00:00'),
+(37, 'KK-2026-0037', 5, 3, 5, 'Oyun grubu arızalı', 'Oyun grubu arızalı sorunu bildirildi.', 'Ana cadde üzeri', 38.617700, 27.432000, 'Normal', 'Çözüldü', '2026-09-18 16:15:00', '2026-09-21 02:15:00'),
+(38, 'KK-2026-0038', 6, 6, 3, 'Gürültü', 'Gürültü sorunu bildirildi.', 'Kavşak yanı', 38.612000, 27.425300, 'Yüksek', 'Çözüldü', '2026-10-03 18:40:00', '2026-10-04 04:40:00');
+
+INSERT INTO sevkler (ihbar_id, ekip_id, atayan_id, atanma_tarihi, tamamlanma_tarihi, cozum_notu, tamamlandi) VALUES
+(13, 1, 2, '2026-08-04 08:40:00', '2026-08-04 13:40:00', 'İş tamamlandı.', 1),
+(14, 1, 2, '2026-08-27 19:10:00', '2026-08-27 23:10:00', 'İş tamamlandı.', 1),
+(15, 1, 2, '2026-09-12 10:25:00', '2026-09-12 16:25:00', 'İş tamamlandı.', 1),
+(16, 1, 2, '2026-09-30 22:05:00', '2026-10-01 03:05:00', 'İş tamamlandı.', 1),
+(17, 1, 2, '2026-10-08 07:50:00', '2026-10-08 14:50:00', 'İş tamamlandı.', 1),
+(18, 2, 2, '2026-07-20 11:30:00', '2026-07-24 10:30:00', 'İş tamamlandı.', 1),
+(19, 2, 2, '2026-08-15 17:45:00', '2026-08-19 04:45:00', 'İş tamamlandı.', 1),
+(20, 2, 2, '2026-09-05 13:00:00', '2026-09-10 02:00:00', 'İş tamamlandı.', 1),
+(21, 2, 2, '2026-10-02 09:20:00', '2026-10-06 02:20:00', 'İş tamamlandı.', 1),
+(22, 4, 2, '2026-08-10 20:30:00', '2026-08-12 11:30:00', 'İş tamamlandı.', 1),
+(23, 4, 2, '2026-09-14 21:15:00', '2026-09-17 00:15:00', 'İş tamamlandı.', 1),
+(24, 4, 2, '2026-10-05 20:50:00', '2026-10-07 07:50:00', 'İş tamamlandı.', 1),
+(25, 5, 2, '2026-08-22 12:10:00', '2026-08-23 05:10:00', 'İş tamamlandı.', 1),
+(26, 5, 2, '2026-09-20 08:35:00', '2026-09-21 05:35:00', 'İş tamamlandı.', 1),
+(27, 5, 2, '2026-10-09 14:00:00', '2026-10-10 05:00:00', 'İş tamamlandı.', 1),
+(28, 2, 2, '2026-08-30 16:40:00', '2026-09-03 19:40:00', 'İş tamamlandı.', 1),
+(29, 2, 2, '2026-09-25 10:05:00', '2026-09-29 01:05:00', 'İş tamamlandı.', 1),
+(30, 1, 2, '2026-09-08 11:50:00', '2026-09-08 16:50:00', 'İş tamamlandı.', 1),
+(31, 1, 2, '2026-10-05 18:25:00', '2026-10-06 00:25:00', 'İş tamamlandı.', 1),
+(32, 3, 2, '2026-08-18 15:20:00', '2026-08-21 02:20:00', 'İş tamamlandı.', 1),
+(33, 3, 2, '2026-09-27 11:10:00', '2026-09-30 04:10:00', 'İş tamamlandı.', 1),
+(34, 6, 2, '2026-07-30 13:30:00', '2026-07-31 00:30:00', 'İş tamamlandı.', 1),
+(35, 5, 2, '2026-09-02 09:45:00', '2026-09-03 04:45:00', 'İş tamamlandı.', 1),
+(36, 4, 2, '2026-08-05 22:00:00', '2026-08-07 17:00:00', 'İş tamamlandı.', 1),
+(37, 3, 2, '2026-09-18 17:15:00', '2026-09-21 02:15:00', 'İş tamamlandı.', 1),
+(38, 6, 2, '2026-10-03 19:40:00', '2026-10-04 04:40:00', 'İş tamamlandı.', 1);
+
 INSERT INTO destekler (ihbar_id, kullanici_id, tarih) VALUES
 (1, 6, '2026-10-29 10:00:00'), (1, 7, '2026-10-29 11:20:00'),
 (2, 6, '2026-10-28 18:00:00'), (2, 7, '2026-10-29 08:10:00'),
@@ -220,10 +286,22 @@ INSERT INTO destekler (ihbar_id, kullanici_id, tarih) VALUES
 (9, 5, '2026-10-31 08:30:00'), (9, 6, '2026-10-31 08:45:00'),
 (10, 6, '2026-10-31 09:40:00'), (10, 7, '2026-10-31 09:55:00');
 
-INSERT INTO yorumlar (ihbar_id, kullanici_id, metin, tarih) VALUES
-(1, 6, 'Bizim sokakta da su basıncı düştü, aynı arızadan olabilir.', '2026-10-29 10:05:00'),
-(1, 2, 'Ekip yönlendirildi, bölgede kısa süreli su kesintisi olacaktır.', '2026-10-29 09:06:00'),
-(4, 6, 'Çok hızlı ilgilenildi, teşekkürler.', '2026-10-20 18:00:00');
+-- Onay akışını göstermek için: 2 onay bekleyen ihbar, 1 çözüm onayı bekleyen ihbar
+UPDATE ihbarlar SET puan_verildi = 1 WHERE durum = 'Çözüldü';
+
+INSERT INTO ihbarlar (id, takip_no, kullanici_id, kategori_id, mahalle_id, baslik, aciklama, adres, enlem, boylam, oncelik, durum, olusturma_tarihi) VALUES
+(39, 'KK-2026-0039', 6, 4, 6, 'Park yanındaki lamba yanmıyor', 'Parkın girişindeki iki sokak lambası akşamları yanmıyor, çevre karanlık kalıyor.', 'Park girişi', 38.654300, 27.358300, 'Normal', 'Onay Bekliyor', '2026-10-30 07:55:00'),
+(40, 'KK-2026-0040', 7, 2, 4, 'Kaldırım taşları sökülmüş', 'Okul önündeki kaldırım taşları sökülmüş, yürümek tehlikeli hâle geldi.', 'Okul önü', 38.610500, 27.433500, 'Yüksek', 'Onay Bekliyor', '2026-10-30 08:20:00'),
+(41, 'KK-2026-0041', 5, 4, 5, 'Kavşaktaki lamba arızası', 'Kavşaktaki sokak lambası titreyip sönüyordu.', 'Kavşak yanı', 38.616800, 27.432300, 'Normal', 'Çözüm Onayı Bekliyor', '2026-10-27 18:00:00');
+
+INSERT INTO sevkler (ihbar_id, ekip_id, atayan_id, sevk_notu, cozum_notu, atanma_tarihi, tamamlanma_tarihi, tamamlandi) VALUES
+(41, 4, 2, 'Armatür kontrol edilecek.', 'Arızalı ampul ve sigorta yenisiyle değiştirildi.', '2026-10-28 09:00:00', '2026-10-29 16:30:00', 1);
+
+INSERT INTO yorumlar (ihbar_id, kullanici_id, metin, durum, tarih) VALUES
+(1, 6, 'Bizim sokakta da su basıncı düştü, aynı arızadan olabilir.', 'Yayında', '2026-10-29 10:05:00'),
+(1, 2, 'Ekip yönlendirildi, bölgede kısa süreli su kesintisi olacaktır.', 'Yayında', '2026-10-29 09:06:00'),
+(4, 6, 'Çok hızlı ilgilenildi, teşekkürler.', 'Yayında', '2026-10-20 18:00:00'),
+(5, 7, 'Konteyner haftada iki kez boşaltılsa sorun kalmaz.', 'Onay Bekliyor', '2026-10-30 08:40:00');
 
 INSERT INTO calismalar (mahalle_id, baslik, aciklama, sorumlu_birim, baslangic, bitis, durum, ekleyen_id) VALUES
 (6, 'İçme suyu hattı yenileme', 'Atatürk Caddesi boyunca eski hat yenilenecek. Gündüz saatlerinde kesinti olabilir.', 'MASKİ', '2026-11-03', '2026-11-07', 'Planlandı', 2),

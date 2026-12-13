@@ -10,7 +10,7 @@ if (!$ihbar) {
     mesaj_ekle('hata', 'İhbar bulunamadı.');
     yonlendir('ihbarlarim.php');
 }
-if ($ihbar['durum'] != 'Bekliyor') {
+if (!in_array($ihbar['durum'], ['Onay Bekliyor', 'Bekliyor'])) {
     mesaj_ekle('hata', 'Ekip yönlendirilen ihbarlar düzenlenemez.');
     yonlendir('ihbar_detay.php?id=' . $id);
 }
@@ -28,39 +28,52 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         $yakin_ihbar = yakindaki_acik_ihbar($form['kategori_id'], $form['enlem'], $form['boylam'], $id);
     }
 
-    $yeni_foto = $ihbar['foto'];
+    $mevcut = ihbar_fotolari($id);
+    $kaldirilacak = array_map('intval', (array) ($_POST['foto_kaldir'] ?? []));
+    $yollar = [];
     if (count($hatalar) == 0 && !$yakin_ihbar) {
-        if (!empty($_FILES['foto']['name'])) {
-            $foto_hatasi = '';
-            $yuklenen = foto_yukle($_FILES['foto'], $foto_hatasi);
-            if ($yuklenen === false) {
-                $hatalar[] = $foto_hatasi;
-            } else {
-                $yeni_foto = $yuklenen;
+        $dosyalar = yuklenen_dosyalar('foto');
+        $kalan = 0;
+        foreach ($mevcut as $m) {
+            if (!in_array((int) $m['id'], $kaldirilacak)) {
+                $kalan++;
             }
-        } elseif (isset($_POST['foto_kaldir'])) {
-            $yeni_foto = null;
+        }
+        if ($kalan + count($dosyalar) > AZAMI_FOTO) {
+            $hatalar[] = 'Bir ihbara en fazla ' . AZAMI_FOTO . ' fotoğraf eklenebilir.';
+        } elseif (count($dosyalar) > 0) {
+            $foto_hatasi = '';
+            $yollar = fotolari_yukle($dosyalar, $foto_hatasi);
+            if ($yollar === false) {
+                $yollar = [];
+                $hatalar[] = $foto_hatasi;
+            }
         }
     }
 
     if (count($hatalar) == 0 && !$yakin_ihbar) {
         sorgu(
             "UPDATE ihbarlar SET kategori_id = ?, mahalle_id = ?, baslik = ?, aciklama = ?, adres = ?,
-                    oncelik = ?, foto = ?, enlem = ?, boylam = ?, guncelleme_tarihi = NOW()
+                    oncelik = ?, enlem = ?, boylam = ?, guncelleme_tarihi = NOW()
              WHERE id = ?",
             [$form['kategori_id'], $form['mahalle_id'], $form['baslik'], $form['aciklama'], $form['adres'],
-             $form['oncelik'], $yeni_foto, $form['enlem'], $form['boylam'], $id]
+             $form['oncelik'], $form['enlem'], $form['boylam'], $id]
         );
 
-        if ($yeni_foto != $ihbar['foto']) {
-            foto_sil($ihbar['foto']);
+        foreach ($mevcut as $m) {
+            if (in_array((int) $m['id'], $kaldirilacak)) {
+                sorgu("DELETE FROM ihbar_fotolari WHERE id = ?", [$m['id']]);
+                foto_sil($m['yol']);
+            }
         }
+        fotolari_kaydet($id, $yollar);
 
         mesaj_ekle('basari', 'İhbarınız güncellendi.');
         yonlendir('ihbar_detay.php?id=' . $id);
     }
 }
 
+$mevcut_fotolar = ihbar_fotolari($id);
 $sayfa_basligi = 'İhbarı Düzenle';
 $aktif_sayfa = 'ihbarlarim';
 require 'includes/header.php';
