@@ -1,0 +1,3 @@
+yönetici ve operatör için rapor sayfası istiyorum tarih aralığı ilçe mahalle kategori durum ve ekibe göre süzülsün altta uyan ihbarlar tabloda listelensin başlangıç tarihi bitişten sonraysa uyarı versin kodunu verir misin
+
+raporun üstünde toplam ihbar çözülen sayısı çözüm oranı ortalama çözüm süresi ve en çok ihbar alan mahalle yazsın iptal edilenler çözüm oranına katılmasın bunları nasıl hesaplarım anlatır mısın

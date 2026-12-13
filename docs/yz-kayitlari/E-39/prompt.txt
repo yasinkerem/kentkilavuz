@@ -1,0 +1,9 @@
+rapor sayfasındaki filtre kodları başka sayfalarda da lazım olacak onları ayrı bir dosyaya alıp nasıl çağırırım anlatır mısın
+
+raporu excel de açabileceğim bir dosya olarak indirmek istiyorum aynı filtrelere göre olsun türkçe harfler bozulmasın sütunlar da düzgün ayrılsın kodunu verir misin
+
+raporlar sayfasına csv indir ve yazdır düğmesi koyalım yazdırınca menü ve düğmeler çıkmasın
+
+bir ihbar için yazdırılabilir tutanak sayfası yapalım a4 olsun üstte takip numarası kategori durum konum bildiren yazsın altta ekip ve çözüm notu kanıt fotoğrafı imza yerleri olsun ihbarı sadece sahibi ve personel görebilsin kodunu verir misin
+
+ihbar detay sayfasına tutanak düğmesi ekleyelim sadece görme yetkisi olanlara görünsün

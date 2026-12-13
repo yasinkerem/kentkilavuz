@@ -1,0 +1,7 @@
+yönetici ve operatör için ekip sevk sayfası istiyorum bekleyen ihbarlar acil olan önce gelecek şekilde listelensin her ihbar için sadece o türde çalışan müsait ekipler seçilsin sevk notu da yazılabilsin ekiplerin durumu ve üzerindeki iş de görünsün kodunu verir misin
+
+sevk yapınca ihbar ekip yolda ekip de görevde olsun biri kaydedilemezse hiçbiri kaydedilmesin çözülmüş ya da iptal ihbara zaten ekip gönderilmiş ihbara sevk yapılamasın nedeni yazsın nasıl yaparım anlatır mısın
+
+saha şefi için iş emirlerim sayfası istiyorum sadece kendi ekibinin işleri görünsün çalışmaya başla düğmesi olsun işi kapatırken kanıt fotoğrafı ve en az 8 harflik çözüm notu zorunlu olsun kapanınca ekip tekrar müsait olsun ihbarı açana 100 puan eklensin son biten işler de listelensin kodunu verir misin
+
+ihbar detayında durum artık elle ekip yolda ya da çözüldü yapılamasın bekleyen ihbarda ekip sevk et düğmesi çıksın biten işin kanıt fotoğrafı detayda görünsün bunları nasıl eklerim

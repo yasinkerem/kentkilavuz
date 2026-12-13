@@ -1,0 +1,5 @@
+saha ekiplerinin listelendiği bir sayfa istiyorum yönetici ve operatör görsün üstte müsait görevde ve bakımda kaç ekip var yazsın her ekibin şefi plakası uzmanlık alanı açık ve biten iş sayısı görünsün silme düğmesi sadece yöneticide olsun kodunu verir misin
+
+ekip ekleme ve düzenleme formu yapalım ekip kodu ve plaka başka ekipte olamasın uzmanlık kategorilerden seçilsin şef olarak sadece saha şefi seçilebilsin telefon boş olabilir yazılırsa 05 ile başlayıp 11 hane olsun örnek kod verir misin
+
+açık işi olan ekip müsait ya da bakımda yapılamasın işi olmayan ekip de elle görevde yapılamasın geçmişte işi olan ekip silinmesin onun yerine bakımda yapın diye uyarı çıksın bunları nasıl yaparım anlatır mısın

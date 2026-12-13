@@ -1,0 +1,5 @@
+vatandaş ihbar açınca hemen herkese açık olmasın önce operatör onaylasın ihbar Onay Bekliyor durumunda açılsın ihbar_detay sayfasında operatör ve yönetici için Onayla ve Reddet düğmeleri olsun reddederken en az 5 karakter neden yazılsın reddedilirse durum İptal onaylanırsa Bekliyor olsun php kodunu verir misin
+
+saha şefi işi kapatınca ihbar Çözüm Onayı Bekliyor olsun sevk tamamlandı sayılsın operatör onaylarsa Çözüldü olsun reddederse not yazsın ihbar Çalışılıyor olsun sevk tekrar açılsın ekip Görevde olsun durumlar veritabanında Türkçe böyle yazıyor sorgu fonksiyonum var onu kullan kısa kod verir misin
+
+kent puanı ihbar açınca değil çözüm onaylanınca verilsin cozum_puani_ver diye bir fonksiyon olsun fotoğraflıysa 50 değilse 10 artı 100 versin aynı ihbara iki kere puan verilmesin ihbarlar tablosuna puan_verildi sütunu da ekleyelim nasıl yaparım
