@@ -1,9 +1,9 @@
 <?php
 require_once 'includes/baslangic.php';
 
-$toplam = deger_getir("SELECT COUNT(*) FROM ihbarlar WHERE durum <> 'İptal'");
+$toplam = deger_getir("SELECT COUNT(*) FROM ihbarlar WHERE durum NOT IN ('İptal', 'Onay Bekliyor')");
 $cozulen = deger_getir("SELECT COUNT(*) FROM ihbarlar WHERE durum = 'Çözüldü'");
-$acik = deger_getir("SELECT COUNT(*) FROM ihbarlar WHERE durum IN ('Bekliyor', 'Ekip Yolda', 'Çalışılıyor')");
+$acik = deger_getir("SELECT COUNT(*) FROM ihbarlar WHERE durum IN ('Bekliyor', 'Ekip Yolda', 'Çalışılıyor', 'Çözüm Onayı Bekliyor')");
 $vatandas = deger_getir("SELECT COUNT(*) FROM kullanicilar WHERE rol = 'vatandas'");
 
 $kategoriler = satirlar_getir(

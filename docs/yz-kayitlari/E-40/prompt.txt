@@ -1,0 +1,7 @@
+operatör ve yönetici için acil durum sayfası istiyorum açık ve acil öncelikli bir ihbar seçip seviye başlık ve mesaj yazarak uyarı başlatsın başlık en az 5 mesaj en az 10 karakter olsun acil olmayan ya da kapanmış ihbara uyarı verilmesin altta son uyarılar listelensin kodunu verir misin
+
+uyarı başlatılınca ekranda büyük kırmızı kutu çıksın ve üç kere bip sesi çalsın sesli uyarıyı tekrar çal düğmesi de olsun bunu javascript ile nasıl yaparım
+
+acil uyarıların seviyeleri bilgi uyarı ve kritik olsun listede her seviyenin etiketi farklı renkte olsun uyarı başlatılınca çıkan büyük kutu kritikte kırmızı diğerlerinde turuncu olsun ve birkaç kere yanıp sönsün sayfanın üst bandı da kırmızı olsun stilleri yazar mısın
+
+operatör panelindeki düğmelerin yanına acil durum düğmesi ve acil öncelikli ihbarın detay sayfasına acil uyarı başlat düğmesi ekleyelim

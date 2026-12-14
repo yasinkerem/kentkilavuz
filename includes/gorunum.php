@@ -32,6 +32,8 @@ function ne_zaman($tarih)
 function durum_etiketi($durum)
 {
     $siniflar = [
+        'Onay Bekliyor' => 'onay',
+        'Çözüm Onayı Bekliyor' => 'onay',
         'Bekliyor' => 'bekliyor',
         'Ekip Yolda' => 'yolda',
         'Çalışılıyor' => 'calisiliyor',
@@ -54,6 +56,13 @@ function ekip_durum_etiketi($durum)
     $siniflar = ['Müsait' => 'cozuldu', 'Görevde' => 'yolda', 'Bakımda' => 'iptal'];
     $sinif = $siniflar[$durum] ?? 'iptal';
     return '<span class="etiket etiket-' . $sinif . '">' . e($durum) . '</span>';
+}
+
+function acil_seviye_etiketi($seviye)
+{
+    $siniflar = ['Bilgi' => 'yolda', 'Uyarı' => 'bekliyor', 'Kritik' => 'kritik'];
+    $sinif = $siniflar[$seviye] ?? 'bekliyor';
+    return '<span class="etiket etiket-' . $sinif . '">' . e($seviye) . '</span>';
 }
 
 function oncelik_etiketi($oncelik)

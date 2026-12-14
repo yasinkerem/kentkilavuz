@@ -1,0 +1,7 @@
+raporlar sayfasına tekrar eden sorunlar grafiği ekleyelim aynı mahallede aynı kategoriden en az 2 ihbar varsa listelensin iptal edilenler sayılmasın yatay çubuk grafiği olsun altında da en çok tekrar eden sorunu yazan bir sonuç cümlesi çıksın kodunu verir misin
+
+kategoriye göre ortalama çözüm süresini saat olarak gösteren bir çubuk grafiği de istiyorum 48 saatlik hedefi aşan kategori kırmızı diğerleri yeşil olsun altına da hangi kategorinin yavaş çözüldüğünü söyleyen bir cümle yazsın nasıl yaparım
+
+tekrar eden sorunlar ve ortalama çözüm süresi grafikleri tablodaki filtre koşuluyla çalışsın filtrede veri yoksa grafiğin altındaki sonuç cümlesi yerine bilgi kutusunda mesaj yazsın grafik yine sayfada kalsın kodunu verir misin
+
+raporlar sayfasına kategorilere göre ihbar sayısını gösteren pasta grafiği ekleyelim dilimler kategorinin kendi renginde olsun grafik tablodaki filtreyle aynı from ve where ile satirlar_getir kullanarak çalışsın veriyi tek bir dizide javascripte gönderelim karanlık temada yazılar Chart.defaults ile açık renk olsun grafik diğer grafiklerin yanında kart içinde dursun kodunu verir misin

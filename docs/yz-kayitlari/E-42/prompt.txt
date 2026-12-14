@@ -1,0 +1,5 @@
+sitemize koyu tema eklemek istiyorum menüdeki küçük bir simge düğmesiyle açık ve koyu arasında geçilsin seçilen tema sunucuda çerezde saklansın ve düğmeye basılan sayfaya geri dönülsün php ile nasıl yaparım anlatır mısın
+
+koyu temada kullanılacak renkleri nasıl tanımlarım arka plan kart yazı çizgi gibi renkler tek yerden değişsin css kodunu verir misin
+
+css de sabit beyaz yazdığım yerler koyu temada bozuluyor bunları nasıl düzeltirim ayrıca raporlardaki grafiklerin yazıları da koyu temada okunsun

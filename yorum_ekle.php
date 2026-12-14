@@ -24,8 +24,11 @@ if ($ihbar['durum'] == 'İptal') {
 } elseif (mb_strlen($metin) > 500) {
     mesaj_ekle('hata', 'Yorum en fazla 500 karakter olabilir.');
 } else {
-    sorgu("INSERT INTO yorumlar (ihbar_id, kullanici_id, metin) VALUES (?, ?, ?)", [$id, $oturum['id'], $metin]);
-    mesaj_ekle('basari', 'Yorumunuz eklendi.');
+    // Personel yorumu hemen yayınlanır, vatandaş yorumu operatör/yönetici onayından sonra yayına girer
+    $personel = in_array($oturum['rol'], ['admin', 'operator']);
+    $yorum_durumu = $personel ? 'Yayında' : 'Onay Bekliyor';
+    sorgu("INSERT INTO yorumlar (ihbar_id, kullanici_id, metin, durum) VALUES (?, ?, ?, ?)", [$id, $oturum['id'], $metin, $yorum_durumu]);
+    mesaj_ekle('basari', $personel ? 'Yorumunuz yayınlandı.' : 'Yorumunuz alındı, operatör onayından sonra yayınlanacak.');
 }
 
 yonlendir('ihbar_detay.php?id=' . $id);

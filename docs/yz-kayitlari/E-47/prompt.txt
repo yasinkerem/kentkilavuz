@@ -1,0 +1,3 @@
+yorumlara onay sistemi ekleyelim yorumlar tablosuna durum sütunu olsun Onay Bekliyor Yayında ve Reddedildi vatandaş yorum yazınca Onay Bekliyor olsun operatör ve yönetici yazarsa direkt Yayında olsun yorum_ekle dosyası için php kodunu verir misin
+
+ihbar sayfasında yorumları listelerken Yayında olanlar herkese görünsün onay bekleyen yorum sadece yazarına etiketle görünsün operatör ve yönetici de onay bekleyenleri görsün vatandaşa yorumunuz onaydan sonra yayınlanır yazsın sql ve php kodunu verir misin

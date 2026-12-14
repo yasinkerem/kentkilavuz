@@ -1,4 +1,11 @@
-// Silme / iptal gibi işlemlerden önce onay sor
+// Silme / iptal gibi işlemlerden önce onay sor (düğmedeki data-onay da desteklenir)
+document.querySelectorAll('button[data-onay]').forEach(function (dugme) {
+    dugme.addEventListener('click', function (olay) {
+        if (!confirm(dugme.dataset.onay)) {
+            olay.preventDefault();
+        }
+    });
+});
 document.querySelectorAll('form[data-onay]').forEach(function (form) {
     form.addEventListener('submit', function (olay) {
         if (!confirm(form.dataset.onay)) {
@@ -7,25 +14,35 @@ document.querySelectorAll('form[data-onay]').forEach(function (form) {
     });
 });
 
-// Fotoğraf seçilince önizleme göster
+// Fotoğraflar seçilince önizleme göster (en fazla 5 fotoğraf, her biri 2 MB)
 var fotoAlani = document.getElementById('foto');
 if (fotoAlani) {
     fotoAlani.addEventListener('change', function () {
-        var onizleme = document.getElementById('foto-onizleme');
-        var dosya = fotoAlani.files[0];
-        if (!dosya || !onizleme) return;
-
-        if (dosya.size > 2 * 1024 * 1024) {
-            alert('Fotoğraf en fazla 2 MB olabilir.');
+        var liste = document.getElementById('foto-onizleme-listesi');
+        var azami = parseInt(fotoAlani.getAttribute('data-azami') || '5', 10);
+        if (liste) liste.innerHTML = '';
+        if (fotoAlani.files.length > azami) {
+            alert('En fazla ' + azami + ' fotoğraf ekleyebilirsiniz.');
             fotoAlani.value = '';
             return;
         }
-        var okuyucu = new FileReader();
-        okuyucu.onload = function (e) {
-            onizleme.src = e.target.result;
-            onizleme.hidden = false;
-        };
-        okuyucu.readAsDataURL(dosya);
+        Array.prototype.forEach.call(fotoAlani.files, function (dosya) {
+            if (dosya.size > 2 * 1024 * 1024) {
+                alert(dosya.name + ' 2 MB sınırını aşıyor.');
+                fotoAlani.value = '';
+                if (liste) liste.innerHTML = '';
+                return;
+            }
+            if (!liste) return;
+            var okuyucu = new FileReader();
+            okuyucu.onload = function (e) {
+                var img = document.createElement('img');
+                img.src = e.target.result;
+                img.alt = 'Önizleme';
+                liste.appendChild(img);
+            };
+            okuyucu.readAsDataURL(dosya);
+        });
     });
 }
 
@@ -49,6 +66,25 @@ if (ilceSecimi && mahalleSecimi) {
                 });
             });
     });
+}
+
+// Acil durum: yeni uyarıda Web Audio ile üç kısa bip sesi
+function acilSesiCal() {
+    var Ses = window.AudioContext || window.webkitAudioContext;
+    if (!Ses) return;
+    var baglam = new Ses();
+    for (var i = 0; i < 3; i++) {
+        var osilator = baglam.createOscillator();
+        osilator.type = 'square';
+        osilator.frequency.value = 880;
+        osilator.connect(baglam.destination);
+        osilator.start(baglam.currentTime + i * 0.4);
+        osilator.stop(baglam.currentTime + i * 0.4 + 0.25);
+    }
+}
+if (document.getElementById('acil-pano')) {
+    acilSesiCal();
+    document.getElementById('ses-cal').addEventListener('click', acilSesiCal);
 }
 
 // Karakter sayacı (data-sayac="en_az" verilen textarea'lar için)

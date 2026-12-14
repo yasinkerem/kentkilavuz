@@ -3,6 +3,9 @@ $sayfa_basligi = $sayfa_basligi ?? 'Ana Sayfa';
 $aktif_sayfa = $aktif_sayfa ?? '';
 $kullanici = aktif_kullanici();
 
+// Tema tercihi çerezden okunur: "koyu" ya da "acik"
+$tema = ($_COOKIE['tema'] ?? '') == 'koyu' ? 'koyu' : 'acik';
+
 if ($kullanici) {
     $menu = rol_menusu($kullanici['rol']);
 } else {
@@ -17,7 +20,7 @@ if ($kullanici) {
 }
 ?>
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" data-tema="<?= $tema ?>">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -50,6 +53,7 @@ if ($kullanici) {
             <?php endforeach; ?>
 
             <div class="menu-hesap">
+                <a href="tema.php?tema=<?= $tema == 'koyu' ? 'acik' : 'koyu' ?>&amp;geri=<?= basename($_SERVER['PHP_SELF']) ?>" class="tema-dugme" title="<?= $tema == 'koyu' ? 'Açık temaya geç' : 'Koyu temaya geç' ?>"><?= $tema == 'koyu' ? '☀' : '☾' ?></a>
                 <?php if ($kullanici): ?>
                     <a href="profil.php" class="menu-kullanici <?= $aktif_sayfa == 'profil' ? 'aktif' : '' ?>" title="Profilim">
                         <span class="avatar avatar-kucuk"><?= e(bas_harfler($kullanici['ad_soyad'])) ?></span>

@@ -1,0 +1,3 @@
+raporlar sayfasının altına grafikler eklemek istiyorum kategoriye göre pasta grafiği gün gün açılan ve çözülen ihbarlar için çizgi grafiği mahallelere göre ihbar sayısı için de çubuk grafiği olsun grafik kütüphanesi ile nasıl yaparım kodunu verir misin
+
+grafikler üstteki filtrelere göre değişsin tarih seçilmediyse son 30 gün gösterilsin çok uzun aralık seçilirse 90 günle sınırlansın verileri php de nasıl hazırlarım anlatır mısın

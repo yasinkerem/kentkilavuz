@@ -9,11 +9,15 @@ $sorular = [
     'İhbarım ne kadar sürede çözülür?' =>
         'Süre sorunun türüne ve önceliğine göre değişir. Acil ihbarlar (sarkan kablo, boru patlağı gibi) önceliklidir ve aynı gün içinde ekip yönlendirilir.',
     'Gönderdiğim ihbarı değiştirebilir miyim?' =>
-        'İhbarınız "Bekliyor" durumundayken açıklamasını ve diğer bilgilerini düzenleyebilir ya da iptal edebilirsiniz. Ekip yönlendirildikten sonra değişiklik yapılamaz.',
+        'İhbarınız "Onay Bekliyor" ya da "Bekliyor" durumundayken açıklamasını ve diğer bilgilerini düzenleyebilir ya da iptal edebilirsiniz. Ekip yönlendirildikten sonra değişiklik yapılamaz.',
     'Aynı sorunu başkası da bildirmişse ne olur?' =>
         'Aynı yerdeki aynı sorun için yeni ihbar açmak yerine mevcut ihbara destek verebilirsiniz. Destek sayısı arttıkça ihbarın önceliği yükselir.',
     'KentPuan nedir?' =>
-        'İhbar açan ve diğer ihbarlara destek veren vatandaşlar KentPuan kazanır. Puan, şehrine katkı sağlayan vatandaşları görünür kılmak içindir.',
+        'Gönderdiğiniz ihbar çözülüp operatör çözümü onayladığında KentPuan kazanırsınız (fotoğraflı ihbarda daha fazla). Diğer ihbarlara destek vermek de puan kazandırır. Puan, şehrine katkı sağlayan vatandaşları görünür kılmak içindir.',
+    'İhbarım neden hemen listede görünmüyor?' =>
+        'Gönderdiğiniz her ihbar önce operatör onayına gider. Onaylanınca herkese açık listede görünür. Uygun bulunmayan ihbar, nedeni yazılarak reddedilir. Yorumlar da operatör onayından sonra yayınlanır.',
+    'Bir ihbara kaç fotoğraf ekleyebilirim?' =>
+        'En fazla 5 fotoğraf ekleyebilirsiniz (JPG, PNG veya WEBP, her biri en fazla 2 MB).',
     'Kişisel bilgilerim başkaları tarafından görülür mü?' =>
         'Hayır. Adınız ve iletişim bilgileriniz yalnızca yetkili belediye personeli tarafından görülebilir. Herkese açık listelerde isimler gizlenir.',
 ];
@@ -47,10 +51,12 @@ require 'includes/header.php';
             <div class="tablo-kutu">
                 <table class="tablo">
                     <tr><th>Durum</th><th>Açıklama</th></tr>
-                    <tr><td><?= durum_etiketi('Bekliyor') ?></td><td>İhbar alındı, operatör incelemesini bekliyor.</td></tr>
+                    <tr><td><?= durum_etiketi('Onay Bekliyor') ?></td><td>İhbar alındı, operatör onayını bekliyor. Henüz herkese açık değil.</td></tr>
+                    <tr><td><?= durum_etiketi('Bekliyor') ?></td><td>İhbar onaylandı, ekip yönlendirilmesini bekliyor.</td></tr>
                     <tr><td><?= durum_etiketi('Ekip Yolda') ?></td><td>Uygun saha ekibi görevlendirildi ve olay yerine gidiyor.</td></tr>
                     <tr><td><?= durum_etiketi('Çalışılıyor') ?></td><td>Ekip olay yerinde, onarım devam ediyor.</td></tr>
-                    <tr><td><?= durum_etiketi('Çözüldü') ?></td><td>Sorun giderildi, ekip kanıt fotoğrafıyla işi kapattı.</td></tr>
+                    <tr><td><?= durum_etiketi('Çözüm Onayı Bekliyor') ?></td><td>Ekip çözümü kanıt fotoğrafıyla bildirdi, operatör inceliyor.</td></tr>
+                    <tr><td><?= durum_etiketi('Çözüldü') ?></td><td>Operatör çözümü onayladı, ihbar kapandı.</td></tr>
                     <tr><td><?= durum_etiketi('İptal') ?></td><td>İhbar, sahibi tarafından ya da mükerrer olduğu için iptal edildi.</td></tr>
                 </table>
             </div>

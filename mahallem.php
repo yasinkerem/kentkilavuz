@@ -24,7 +24,7 @@ $aylar = ['', 'Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 
 
 if ($mahalle) {
     $istatistik = satir_getir(
-        "SELECT SUM(durum IN ('Bekliyor', 'Ekip Yolda', 'Çalışılıyor')) AS acik,
+        "SELECT SUM(durum IN ('Bekliyor', 'Ekip Yolda', 'Çalışılıyor', 'Çözüm Onayı Bekliyor')) AS acik,
                 SUM(durum = 'Çözüldü') AS cozulen,
                 (SELECT COUNT(*) FROM destekler d JOIN ihbarlar i2 ON i2.id = d.ihbar_id WHERE i2.mahalle_id = ?) AS destek
          FROM ihbarlar WHERE mahalle_id = ?",
@@ -34,7 +34,7 @@ if ($mahalle) {
     $acik_ihbarlar = satirlar_getir(
         "SELECT i.id, i.takip_no, i.baslik, i.durum, i.oncelik, i.olusturma_tarihi, k.ad AS kategori, k.renk
          FROM ihbarlar i JOIN kategoriler k ON k.id = i.kategori_id
-         WHERE i.mahalle_id = ? AND i.durum IN ('Bekliyor', 'Ekip Yolda', 'Çalışılıyor')
+         WHERE i.mahalle_id = ? AND i.durum IN ('Bekliyor', 'Ekip Yolda', 'Çalışılıyor', 'Çözüm Onayı Bekliyor')
          ORDER BY i.olusturma_tarihi DESC",
         [$mahalle_id]
     );
@@ -42,7 +42,7 @@ if ($mahalle) {
     $en_cok_desteklenen = satirlar_getir(
         "SELECT i.id, i.takip_no, i.baslik, i.durum, COUNT(d.id) AS destek
          FROM ihbarlar i JOIN destekler d ON d.ihbar_id = i.id
-         WHERE i.mahalle_id = ? AND i.durum <> 'İptal'
+         WHERE i.mahalle_id = ? AND i.durum NOT IN ('İptal', 'Onay Bekliyor')
          GROUP BY i.id ORDER BY destek DESC LIMIT 3",
         [$mahalle_id]
     );
