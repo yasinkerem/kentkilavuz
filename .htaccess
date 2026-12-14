@@ -1,0 +1,3 @@
+# Olmayan sayfalar için özel 404 sayfası.
+# Proje www içinde "kentkilavuz" adıyla durmuyorsa aşağıdaki yolu klasör adına göre değiştirin.
+ErrorDocument 404 /kentkilavuz/404.php
