@@ -3,7 +3,7 @@ require_once 'includes/baslangic.php';
 
 $oturum = yetki_kontrol(['vatandas']);
 
-$durumlar = ['Bekliyor', 'Ekip Yolda', 'Çalışılıyor', 'Çözüldü', 'İptal'];
+$durumlar = ['Onay Bekliyor', 'Bekliyor', 'Ekip Yolda', 'Çalışılıyor', 'Çözüm Onayı Bekliyor', 'Çözüldü', 'İptal'];
 $secili_durum = $_GET['durum'] ?? '';
 if (!in_array($secili_durum, $durumlar)) {
     $secili_durum = '';

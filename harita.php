@@ -22,7 +22,7 @@ foreach ($kategoriler as $k) {
 }
 
 // Durum ve ilçeye göre koşullar (iptal edilenler haritada gösterilmez)
-$kosullar = ["i.durum <> 'İptal'"];
+$kosullar = ["i.durum NOT IN ('İptal', 'Onay Bekliyor')"];
 $parametreler = [];
 if ($durum == 'acik') {
     $kosullar[] = "i.durum <> 'Çözüldü'";

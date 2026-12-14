@@ -34,6 +34,16 @@ function deger_getir($sql, $parametreler = [])
     return $satir ? $satir[0] : null;
 }
 
+// ---------- Hata yönetimi ----------
+
+// Yakalanmayan hata: ayrıntı log dosyasına yazılır, kullanıcı sade bir hata sayfası görür
+function hata_yakala($hata)
+{
+    error_log('KentKılavuz hata: ' . $hata->getMessage() . ' - ' . $hata->getFile() . ':' . $hata->getLine());
+    require __DIR__ . '/../hata.php';
+    exit;
+}
+
 // ---------- Genel yardımcılar ----------
 
 function e($metin)
@@ -168,7 +178,7 @@ function yakindaki_acik_ihbar($kategori_id, $enlem, $boylam, $haric_id = 0)
 {
     $acik_ihbarlar = satirlar_getir(
         "SELECT id, takip_no, baslik, enlem, boylam FROM ihbarlar
-         WHERE kategori_id = ? AND id <> ? AND durum NOT IN ('Çözüldü', 'İptal')",
+         WHERE kategori_id = ? AND id <> ? AND durum NOT IN ('Çözüldü', 'İptal', 'Onay Bekliyor')",
         [$kategori_id, $haric_id]
     );
     foreach ($acik_ihbarlar as $ihbar) {
@@ -252,6 +262,7 @@ function rol_menusu($rol)
         ],
         'operator' => [
             'panel' => ['panel.php', 'Panel'],
+            'onay' => ['onay_merkezi.php', 'Onay Merkezi'],
             'ihbarlar' => ['ihbarlar.php', 'İhbarlar'],
             'harita' => ['harita.php', 'Harita'],
             'sevk' => ['sevk.php', 'Ekip Sevk'],
@@ -268,6 +279,7 @@ function rol_menusu($rol)
         ],
         'admin' => [
             'panel' => ['panel.php', 'Panel'],
+            'onay' => ['onay_merkezi.php', 'Onay Merkezi'],
             'ihbarlar' => ['ihbarlar.php', 'İhbarlar'],
             'harita' => ['harita.php', 'Harita'],
             'kullanicilar' => ['kullanicilar.php', 'Kullanıcılar'],

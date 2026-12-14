@@ -14,7 +14,7 @@ if ($takip_no != '') {
              FROM ihbarlar i
              JOIN kategoriler k ON k.id = i.kategori_id
              JOIN mahalleler m ON m.id = i.mahalle_id
-             WHERE i.takip_no = ?",
+             WHERE i.takip_no = ? AND i.durum <> 'Onay Bekliyor'",
             [$takip_no]
         );
         if (!$ihbar) {
@@ -29,14 +29,14 @@ if ($ihbar && $ihbar['durum'] != 'İptal') {
     $yorumlar = satirlar_getir(
         "SELECT y.metin, y.tarih, u.ad_soyad, u.rol FROM yorumlar y
          JOIN kullanicilar u ON u.id = y.kullanici_id
-         WHERE y.ihbar_id = ? ORDER BY y.tarih",
+         WHERE y.ihbar_id = ? AND y.durum = 'Yayında' ORDER BY y.tarih",
         [$ihbar['id']]
     );
 }
 
 // Durum çizelgesi için hangi adımda olduğumuzu buluyoruz
 $adimlar = ['Bekliyor', 'Ekip Yolda', 'Çalışılıyor', 'Çözüldü'];
-$simdiki_adim = $ihbar ? array_search($ihbar['durum'], $adimlar) : false;
+$simdiki_adim = $ihbar ? array_search($ihbar['durum'] == 'Çözüm Onayı Bekliyor' ? 'Çalışılıyor' : $ihbar['durum'], $adimlar) : false;
 
 $sayfa_basligi = 'İhbar Sorgula';
 $aktif_sayfa = 'sorgula';

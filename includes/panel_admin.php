@@ -2,8 +2,8 @@
 $sayilar = satir_getir(
     "SELECT COUNT(*) AS toplam,
             SUM(durum = 'Çözüldü') AS cozulen,
-            SUM(durum IN ('Bekliyor', 'Ekip Yolda', 'Çalışılıyor')) AS acik
-     FROM ihbarlar WHERE durum <> 'İptal'"
+            SUM(durum IN ('Bekliyor', 'Ekip Yolda', 'Çalışılıyor', 'Çözüm Onayı Bekliyor')) AS acik
+     FROM ihbarlar WHERE durum NOT IN ('İptal', 'Onay Bekliyor')"
 );
 $cozum_orani = $sayilar['toplam'] > 0 ? round($sayilar['cozulen'] * 100 / $sayilar['toplam']) : 0;
 
@@ -15,7 +15,7 @@ $rol_dagilimi = satirlar_getir("SELECT rol, COUNT(*) AS sayi FROM kullanicilar G
 $kategori_dagilimi = satirlar_getir(
     "SELECT k.ad, k.renk, COUNT(i.id) AS sayi
      FROM kategoriler k
-     LEFT JOIN ihbarlar i ON i.kategori_id = k.id AND i.durum <> 'İptal'
+     LEFT JOIN ihbarlar i ON i.kategori_id = k.id AND i.durum NOT IN ('İptal', 'Onay Bekliyor')
      GROUP BY k.id ORDER BY sayi DESC"
 );
 $en_cok = max(array_column($kategori_dagilimi, 'sayi')) ?: 1;
@@ -26,6 +26,7 @@ $son_kullanicilar = satirlar_getir(
      ORDER BY k.kayit_tarihi DESC LIMIT 5"
 );
 ?>
+<?php require __DIR__ . '/onay_ozeti.php'; ?>
 
 <div class="izgara izgara-4 bosluk-alt">
     <div class="kart istatistik istatistik-kart" style="--renk:#0f5ea8">

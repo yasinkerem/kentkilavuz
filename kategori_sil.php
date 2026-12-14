@@ -15,7 +15,7 @@ if (!$kategori) {
 }
 
 $acik = deger_getir(
-    "SELECT COUNT(*) FROM ihbarlar WHERE kategori_id = ? AND durum IN ('Bekliyor', 'Ekip Yolda', 'Çalışılıyor')",
+    "SELECT COUNT(*) FROM ihbarlar WHERE kategori_id = ? AND durum IN ('Bekliyor', 'Ekip Yolda', 'Çalışılıyor', 'Çözüm Onayı Bekliyor')",
     [$kategori['id']]
 );
 

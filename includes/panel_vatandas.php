@@ -20,7 +20,7 @@ $mahalledekiler = satirlar_getir(
     "SELECT i.id, i.takip_no, i.baslik, i.durum, i.olusturma_tarihi, k.ad AS kategori, k.renk
      FROM ihbarlar i
      JOIN kategoriler k ON k.id = i.kategori_id
-     WHERE i.mahalle_id = ? AND i.kullanici_id <> ? AND i.durum <> 'İptal'
+     WHERE i.mahalle_id = ? AND i.kullanici_id <> ? AND i.durum NOT IN ('İptal', 'Onay Bekliyor')
      ORDER BY i.olusturma_tarihi DESC LIMIT 4",
     [$bilgi['mahalle_id'], $bilgi['id']]
 );
@@ -41,7 +41,7 @@ $mahalledekiler = satirlar_getir(
     </div>
     <div class="kart istatistik istatistik-kart" style="--renk:#7c3aed">
         <div class="istatistik-ikon"><?= ikon('yildiz', 22) ?></div>
-        <div><strong><?= $bilgi['kent_puan'] ?></strong><span>KentPuan</span></div>
+        <div><strong><?= $bilgi['kent_puan'] ?></strong><span><a href="liderlik.php">KentPuan · Liderlik</a></span></div>
     </div>
 </div>
 

@@ -25,6 +25,7 @@ $ekipler = satirlar_getir(
      ORDER BY FIELD(e.durum, 'Müsait', 'Görevde', 'Bakımda'), e.ekip_kodu"
 );
 ?>
+<?php require __DIR__ . '/onay_ozeti.php'; ?>
 
 <div class="izgara izgara-4 bosluk-alt">
     <div class="kart istatistik istatistik-kart" style="--renk:#d97706">
@@ -48,6 +49,7 @@ $ekipler = satirlar_getir(
 <div class="islemler bosluk-alt">
         <a href="calismalar.php" class="buton buton-gri"><?= ikon('bina', 16) ?> Çalışma Takvimi</a>
         <a href="ekipler.php" class="buton buton-gri"><?= ikon('kamyon', 16) ?> Ekipler</a>
+        <a href="acil_durum.php" class="buton buton-tehlike"><?= ikon('uyari', 16) ?> Acil Durum</a>
 </div>
 
 <div class="izgara duzen-sag">

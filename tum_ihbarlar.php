@@ -3,7 +3,7 @@ require_once 'includes/baslangic.php';
 
 $oturum = aktif_kullanici();
 $kategoriler = satirlar_getir("SELECT id, ad FROM kategoriler ORDER BY ad");
-$durumlar = ['Bekliyor', 'Ekip Yolda', 'Çalışılıyor', 'Çözüldü'];
+$durumlar = ['Bekliyor', 'Ekip Yolda', 'Çalışılıyor', 'Çözüm Onayı Bekliyor', 'Çözüldü'];
 
 $filtre = [
     'ara' => trim($_GET['ara'] ?? ''),
@@ -13,7 +13,7 @@ $filtre = [
 ];
 
 // İptal edilen ihbarlar herkese açık listede gösterilmez
-$kosullar = ["i.durum <> 'İptal'"];
+$kosullar = ["i.durum NOT IN ('İptal', 'Onay Bekliyor')"];
 $parametreler = [];
 if ($filtre['ara'] != '') {
     $kosullar[] = '(i.baslik LIKE ? OR i.takip_no LIKE ?)';

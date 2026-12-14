@@ -10,7 +10,7 @@ function ihbar_sayfasini_gorebilir_mi($ihbar, $kullanici)
     if (ihbari_gorebilir_mi($ihbar, $kullanici)) {
         return true;
     }
-    return $kullanici['rol'] == 'vatandas' && $ihbar['durum'] != 'İptal';
+    return $kullanici['rol'] == 'vatandas' && !in_array($ihbar['durum'], ['İptal', 'Onay Bekliyor']);
 }
 
 // Destek verilemiyorsa nedenini döndürür, verilebiliyorsa boş metin döndürür

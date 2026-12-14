@@ -3,7 +3,7 @@ require_once 'includes/baslangic.php';
 
 $oturum = yetki_kontrol(['admin', 'operator']);
 
-$durumlar = ['Bekliyor', 'Ekip Yolda', 'Çalışılıyor', 'Çözüldü', 'İptal'];
+$durumlar = ['Onay Bekliyor', 'Bekliyor', 'Ekip Yolda', 'Çalışılıyor', 'Çözüm Onayı Bekliyor', 'Çözüldü', 'İptal'];
 $oncelikler = ['Düşük', 'Normal', 'Yüksek', 'Acil'];
 $siralamalar = [
     'yeni' => 'En yeni',

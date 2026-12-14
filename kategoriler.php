@@ -58,7 +58,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
 $kategoriler = satirlar_getir(
     "SELECT k.*,
-            (SELECT COUNT(*) FROM ihbarlar i WHERE i.kategori_id = k.id AND i.durum IN ('Bekliyor', 'Ekip Yolda', 'Çalışılıyor')) AS acik,
+            (SELECT COUNT(*) FROM ihbarlar i WHERE i.kategori_id = k.id AND i.durum IN ('Bekliyor', 'Ekip Yolda', 'Çalışılıyor', 'Çözüm Onayı Bekliyor')) AS acik,
             (SELECT COUNT(*) FROM ihbarlar i WHERE i.kategori_id = k.id) AS toplam,
             (SELECT COUNT(*) FROM ekipler e WHERE e.kategori_id = k.id) AS ekip
      FROM kategoriler k ORDER BY k.aktif DESC, k.ad"
