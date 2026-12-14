@@ -1,0 +1,7 @@
+sitede olmayan bir sayfa yazılınca özel bir 404 sayfası açılsın ana sayfaya dön ve ihbar sorgula düğmeleri olsun apache de bunu nasıl ayarlarım anlatır mısın
+
+veritabanı hatası olunca kullanıcı kod karmaşası görmesin sade bir hata sayfası çıksın hatanın ayrıntısı hata kaydına yazılsın bunu bütün sayfalara tek yerden nasıl eklerim örnek kod verir misin
+
+giriş yapan herkes için liderlik tablosu sayfası yapalım en çok puanı olan 10 vatandaş sıralansın ihbar sayısı destek sayısı ve mahallesi de yazsın vatandaş kendi sırasını da görsün ilk üç sıra farklı renkte olsun kodunu verir misin
+
+liderlik tablosuna sitenin altındaki bağlantılardan ve vatandaş panelindeki puan kutusundan gidilsin nasıl eklerim

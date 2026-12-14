@@ -1,0 +1,3 @@
+onay bekleyen ihbarlar herkese açık listelerde görünmesin sadece sahibi ve operatörler görsün tum_ihbarlar harita ve liderlik sayfalarında şu an i.durum <> 'İptal' koşulu var ona ne ekleyelim kodunu verir misin
+
+ihbar sorgulama sayfasında takip numarası yazınca onay bekleyen ihbar bulunmasın yorumlar sadece Yayında olanlar görünsün durum çubuğunda Çözüm Onayı Bekliyor ise Çalışılıyor adımında dursun ihbarlar sayfasındaki durum filtresine de yeni durumlar eklensin kodunu verir misin
