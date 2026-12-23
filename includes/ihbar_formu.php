@@ -4,6 +4,10 @@ $oncelikler = ['Düşük' => 'dusuk', 'Normal' => 'normal', 'Yüksek' => 'yuksek
 ?>
 <?php hatalari_goster($hatalar); ?>
 
+<?php if ($duzenleme): ?>
+    <div class="uyari uyari-bilgi">Kaydettiğiniz değişiklikler operatör onayından sonra yeniden yayınlanır.</div>
+<?php endif; ?>
+
 <?php if (!empty($yakin_ihbar)): ?>
     <div class="uyari uyari-bilgi">
         <strong>Bu sorun zaten bildirilmiş olabilir.</strong>
@@ -77,7 +81,6 @@ $oncelikler = ['Düşük' => 'dusuk', 'Normal' => 'normal', 'Yüksek' => 'yuksek
                 <input type="file" id="foto" name="foto[]" multiple data-azami="<?= max($kalan_hak, 0) ?>" accept="image/jpeg,image/png,image/webp">
                 <div id="foto-onizleme-listesi"></div>
             </div>
-        </div>
         </div>
     </div>
 

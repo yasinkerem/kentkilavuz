@@ -13,3 +13,14 @@ require_once __DIR__ . '/ihbar_etkilesim.php';
 
 // try/catch ile yakalanmayan hatalar kullanıcıya hata sayfası olarak gösterilir
 set_exception_handler('hata_yakala');
+
+// Oturum açıkken hesap pasife alınmış, silinmiş ya da rolü değişmiş olabilir. Her istekte veritabanından kontrol edilir.
+if (giris_yapmis_mi()) {
+    $guncel = satir_getir("SELECT rol, aktif FROM kullanicilar WHERE id = ?", [$_SESSION['kullanici']['id']]);
+    if (!$guncel || !$guncel['aktif']) {
+        unset($_SESSION['kullanici']);
+        mesaj_ekle('bilgi', 'Hesabınız kapatıldığı için oturumunuz sonlandırıldı.');
+    } else {
+        $_SESSION['kullanici']['rol'] = $guncel['rol'];
+    }
+}

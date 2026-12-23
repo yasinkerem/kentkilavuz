@@ -9,7 +9,7 @@ $sorular = [
     'İhbarım ne kadar sürede çözülür?' =>
         'Süre sorunun türüne ve önceliğine göre değişir. Acil ihbarlar (sarkan kablo, boru patlağı gibi) önceliklidir ve aynı gün içinde ekip yönlendirilir.',
     'Gönderdiğim ihbarı değiştirebilir miyim?' =>
-        'İhbarınız "Onay Bekliyor" ya da "Bekliyor" durumundayken açıklamasını ve diğer bilgilerini düzenleyebilir ya da iptal edebilirsiniz. Ekip yönlendirildikten sonra değişiklik yapılamaz.',
+        'İhbarınız "Onay Bekliyor" ya da "Bekliyor" durumundayken açıklamasını ve diğer bilgilerini düzenleyebilir ya da iptal edebilirsiniz. Düzenlediğiniz ihbar yeniden operatör onayına gönderilir. Ekip yönlendirildikten sonra değişiklik yapılamaz.',
     'Aynı sorunu başkası da bildirmişse ne olur?' =>
         'Aynı yerdeki aynı sorun için yeni ihbar açmak yerine mevcut ihbara destek verebilirsiniz. Destek sayısı arttıkça ihbarın önceliği yükselir.',
     'KentPuan nedir?' =>

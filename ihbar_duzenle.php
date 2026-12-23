@@ -54,7 +54,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     if (count($hatalar) == 0 && !$yakin_ihbar) {
         sorgu(
             "UPDATE ihbarlar SET kategori_id = ?, mahalle_id = ?, baslik = ?, aciklama = ?, adres = ?,
-                    oncelik = ?, enlem = ?, boylam = ?, guncelleme_tarihi = NOW()
+                    oncelik = ?, enlem = ?, boylam = ?, durum = 'Onay Bekliyor', inceleme_notu = NULL, guncelleme_tarihi = NOW()
              WHERE id = ?",
             [$form['kategori_id'], $form['mahalle_id'], $form['baslik'], $form['aciklama'], $form['adres'],
              $form['oncelik'], $form['enlem'], $form['boylam'], $id]
@@ -68,7 +68,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         }
         fotolari_kaydet($id, $yollar);
 
-        mesaj_ekle('basari', 'İhbarınız güncellendi.');
+        // Değişen içerik operatör görmeden yayında kalmasın diye ihbar yeniden onaya döner
+        mesaj_ekle('basari', 'İhbarınız güncellendi ve yeniden operatör onayına gönderildi.');
         yonlendir('ihbar_detay.php?id=' . $id);
     }
 }

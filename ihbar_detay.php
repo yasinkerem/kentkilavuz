@@ -222,15 +222,25 @@ require 'includes/header.php';
             <?php endif; ?>
 
             <?php if ($personel_mi && $ihbar['durum'] == 'Onay Bekliyor'): ?>
+                <?php // 150 m içinde aynı türde onaylı, açık bir ihbar varsa operatör onaylamadan önce uyarılır
+                $benzer = yakindaki_acik_ihbar($ihbar['kategori_id'], $ihbar['enlem'], $ihbar['boylam'], $ihbar['id']); ?>
                 <form class="kart onay-kutu bosluk-alt" method="post">
                     <h3>İhbar onayı</h3>
+                    <?php if ($benzer): ?>
+                        <div class="uyari uyari-bilgi">
+                            <strong>Benzer ihbar var.</strong>
+                            150 m yakında aynı türde açık bir ihbar bulunuyor:
+                            <a href="ihbar_detay.php?id=<?= $benzer['id'] ?>"><?= e($benzer['takip_no']) ?> - <?= e($benzer['baslik']) ?></a>.
+                            Aynı sorunsa bu ihbarı ret nedeni yazarak reddedebilirsiniz.
+                        </div>
+                    <?php endif; ?>
                     <small style="display:block;margin-bottom:10px;color:var(--yazi-soluk)">Onaylanan ihbar herkese açık listede görünür ve ekip sevk edilebilir. Reddedilen ihbar iptal edilir.</small>
                     <div class="form-satir">
                         <label for="not-onay">Ret nedeni <small>(yalnızca reddederken zorunlu)</small></label>
                         <textarea id="not-onay" name="not" rows="2" style="min-height:60px"></textarea>
                     </div>
                     <div class="islemler">
-                        <button type="submit" name="islem" value="onayla" class="buton">Onayla</button>
+                        <button type="submit" name="islem" value="onayla" class="buton"<?= $benzer ? ' data-onay="Yakında benzer bir ihbar var. Yine de onaylansın mı?"' : '' ?>>Onayla</button>
                         <button type="submit" name="islem" value="reddet" class="buton buton-tehlike" data-onay="Bu ihbar reddedilip iptal edilsin mi?">Reddet</button>
                     </div>
                 </form>
