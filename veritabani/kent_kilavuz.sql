@@ -176,13 +176,13 @@ INSERT INTO mahalleler (id, ilce, ad, enlem, boylam, nufus) VALUES
 (10, 'Yunusemre', 'Kuyualan', 38.623000, 27.383000, 11400);
 
 INSERT INTO kullanicilar (id, ad_soyad, eposta, telefon, parola, rol, mahalle_id, kent_puan, kayit_tarihi) VALUES
-(1, 'Fadime Ersöz', 'admin@kentkilavuz.com', '05551110001', '$2y$10$P01H6Z/q/88XkcJYmaCpauQ9n2lGPHySuL5fx5vxI4CJEFgOT0.sO', 'admin', 1, 0, '2026-10-01 09:00:00'),
-(2, 'Ahmet Yılmaz', 'operator@kentkilavuz.com', '05552220002', '$2y$10$XEnfR3yBaCG8AbVhMrbxse8johNlFfdRifQu8ZazN.Bd.7UnH9Tf.', 'operator', 7, 0, '2026-10-01 09:10:00'),
-(3, 'Mehmet Demir', 'saha@kentkilavuz.com', '05553330003', '$2y$10$r/FO/zQif1EqWv8H1abeBu.CKHNtsMDltCbbVkdTwEdYEAJe2Oxia', 'saha', 5, 0, '2026-10-01 09:20:00'),
-(4, 'Selin Kaya', 'saha2@kentkilavuz.com', '05553330004', '$2y$10$r/FO/zQif1EqWv8H1abeBu.CKHNtsMDltCbbVkdTwEdYEAJe2Oxia', 'saha', 8, 0, '2026-10-01 09:25:00'),
-(5, 'Murat Şahin', 'murat@ornek.com', '05554440005', '$2y$10$l7qBO66FGBN979XjkSnHhu60IG0nyZo7TtsNnlFwf0cWT..tfyj7q', 'vatandas', 6, 145, '2026-10-05 18:30:00'),
-(6, 'Ayşe Yıldız', 'ayse@ornek.com', '05554440006', '$2y$10$l7qBO66FGBN979XjkSnHhu60IG0nyZo7TtsNnlFwf0cWT..tfyj7q', 'vatandas', 1, 90, '2026-10-07 12:15:00'),
-(7, 'Can Öztürk', 'can@ornek.com', '05554440007', '$2y$10$l7qBO66FGBN979XjkSnHhu60IG0nyZo7TtsNnlFwf0cWT..tfyj7q', 'vatandas', 7, 60, '2026-10-09 20:40:00');
+(1, 'Sistem Yöneticisi', 'admin@kentkilavuz.com', '05000000001', '$2y$10$P01H6Z/q/88XkcJYmaCpauQ9n2lGPHySuL5fx5vxI4CJEFgOT0.sO', 'admin', 1, 0, '2026-10-01 09:00:00'),
+(2, 'Ahmet Yılmaz', 'operator@kentkilavuz.com', '05000000002', '$2y$10$XEnfR3yBaCG8AbVhMrbxse8johNlFfdRifQu8ZazN.Bd.7UnH9Tf.', 'operator', 7, 0, '2026-10-01 09:10:00'),
+(3, 'Mehmet Demir', 'saha@kentkilavuz.com', '05000000003', '$2y$10$r/FO/zQif1EqWv8H1abeBu.CKHNtsMDltCbbVkdTwEdYEAJe2Oxia', 'saha', 5, 0, '2026-10-01 09:20:00'),
+(4, 'Selin Kaya', 'saha2@kentkilavuz.com', '05000000004', '$2y$10$r/FO/zQif1EqWv8H1abeBu.CKHNtsMDltCbbVkdTwEdYEAJe2Oxia', 'saha', 8, 0, '2026-10-01 09:25:00'),
+(5, 'Murat Şahin', 'murat@ornek.com', '05000000005', '$2y$10$l7qBO66FGBN979XjkSnHhu60IG0nyZo7TtsNnlFwf0cWT..tfyj7q', 'vatandas', 6, 145, '2026-10-05 18:30:00'),
+(6, 'Ayşe Yıldız', 'ayse@ornek.com', '05000000006', '$2y$10$l7qBO66FGBN979XjkSnHhu60IG0nyZo7TtsNnlFwf0cWT..tfyj7q', 'vatandas', 1, 90, '2026-10-07 12:15:00'),
+(7, 'Can Öztürk', 'can@ornek.com', '05000000007', '$2y$10$l7qBO66FGBN979XjkSnHhu60IG0nyZo7TtsNnlFwf0cWT..tfyj7q', 'vatandas', 7, 60, '2026-10-09 20:40:00');
 
 INSERT INTO kategoriler (id, ad, sorumlu_birim, aciklama, renk, ikon) VALUES
 (1, 'Su ve Kanalizasyon', 'MASKİ', 'Boru patlağı, kanal taşması, rögar kapağı sorunları', '#0284c7', 'damla'),
@@ -193,26 +193,26 @@ INSERT INTO kategoriler (id, ad, sorumlu_birim, aciklama, renk, ikon) VALUES
 (6, 'Zabıta', 'Zabıta Müdürlüğü', 'Kaldırım işgali, kaçak döküm, gürültü', '#dc2626', 'kalkan');
 
 INSERT INTO ekipler (id, ekip_kodu, ad, plaka, kategori_id, sef_id, telefon, durum) VALUES
-(1, 'SU-01', 'MASKİ Acil Müdahale', '45 MSK 101', 1, 3, '05321010101', 'Görevde'),
-(2, 'FEN-01', 'Asfalt ve Yama Ekibi', '45 FEN 201', 2, 4, '05322020202', 'Müsait'),
-(3, 'PRK-01', 'Budama ve Bakım Ekibi', '45 PRK 301', 3, 3, '05323030303', 'Müsait'),
-(4, 'ELK-01', 'Aydınlatma Arıza Ekibi', '45 ELK 401', 4, 4, '05324040404', 'Görevde'),
-(5, 'TMZ-01', 'Temizlik Ekibi', '45 TMZ 501', 5, NULL, '05325050505', 'Müsait'),
-(6, 'ZBT-01', 'Zabıta Denetim Ekibi', '45 ZBT 601', 6, NULL, '05326060606', 'Müsait');
+(1, 'SU-01', 'MASKİ Acil Müdahale', '45 MSK 101', 1, 3, '05000000008', 'Görevde'),
+(2, 'FEN-01', 'Asfalt ve Yama Ekibi', '45 FEN 201', 2, 4, '05000000009', 'Müsait'),
+(3, 'PRK-01', 'Budama ve Bakım Ekibi', '45 PRK 301', 3, 3, '05000000010', 'Müsait'),
+(4, 'ELK-01', 'Aydınlatma Arıza Ekibi', '45 ELK 401', 4, 4, '05000000011', 'Görevde'),
+(5, 'TMZ-01', 'Temizlik Ekibi', '45 TMZ 501', 5, NULL, '05000000012', 'Müsait'),
+(6, 'ZBT-01', 'Zabıta Denetim Ekibi', '45 ZBT 601', 6, NULL, '05000000013', 'Müsait');
 
 INSERT INTO ihbarlar (id, takip_no, kullanici_id, kategori_id, mahalle_id, baslik, aciklama, adres, enlem, boylam, oncelik, durum, olusturma_tarihi, cozum_tarihi) VALUES
-(1, 'KK-2026-0001', 5, 1, 6, 'Ana su borusu patladı', 'Sabahtan beri yola temiz su akıyor, kaldırımın altı oyulmaya başladı.', 'Atatürk Cad. No: 42 önü', 38.654600, 27.358700, 'Acil', 'Ekip Yolda', '2026-10-29 08:40:00', NULL),
+(1, 'KK-2026-0001', 5, 1, 6, 'Ana su borusu patladı', 'Sabahtan beri yola temiz su akıyor, kaldırımın altı oyulmaya başladı.', 'Örnek Cadde, park karşısı', 38.654600, 27.358700, 'Acil', 'Ekip Yolda', '2026-10-29 08:40:00', NULL),
 (2, 'KK-2026-0002', 5, 2, 6, 'Kavşakta derin çukur', 'Üniversite kavşağında araçların altını vuran derin bir çukur oluştu. Gece hiç görünmüyor.', 'Kampüs girişi kavşağı', 38.655200, 27.359900, 'Yüksek', 'Bekliyor', '2026-10-28 14:30:00', NULL),
-(3, 'KK-2026-0003', 6, 4, 1, 'Sokak lambaları yanmıyor', '3. sokağın başındaki iki lamba bir haftadır yanmıyor, akşamları sokak tamamen karanlık.', '3. Sokak başı', 38.614600, 27.429400, 'Normal', 'Çalışılıyor', '2026-10-27 19:05:00', NULL),
+(3, 'KK-2026-0003', 6, 4, 1, 'Sokak lambaları yanmıyor', 'Sokağın başındaki iki lamba bir haftadır yanmıyor, akşamları sokak tamamen karanlık.', 'Örnek Sokak başı', 38.614600, 27.429400, 'Normal', 'Çalışılıyor', '2026-10-27 19:05:00', NULL),
 (4, 'KK-2026-0004', 6, 3, 1, 'Parkta kırık salıncak', 'Peker parkındaki salıncağın zinciri kopmuş, çocuklar için tehlikeli.', 'Peker Parkı', 38.615000, 27.428000, 'Düşük', 'Çözüldü', '2026-10-18 11:00:00', '2026-10-20 15:30:00'),
 (5, 'KK-2026-0005', 7, 6, 7, 'Kaldırım işgali', 'Market önüne konan tezgahlar yüzünden yayalar yola inmek zorunda kalıyor.', 'Güzelyurt Çarşısı', 38.628500, 27.389500, 'Normal', 'Bekliyor', '2026-10-30 10:20:00', NULL),
-(6, 'KK-2026-0006', 7, 1, 7, 'Rögar kapağı yerinden çıkmış', 'Okulun önündeki rögar kapağı yerinden oynamış, araçlar geçerken ses çıkarıyor.', 'Güzelyurt İlkokulu önü', 38.627600, 27.388300, 'Yüksek', 'Çözüldü', '2026-10-22 08:45:00', '2026-10-22 13:10:00'),
-(7, 'KK-2026-0007', 5, 5, 6, 'Çöp konteyneri taşıyor', 'Konteyner üç gündür boşaltılmadı, etrafa koku yayılıyor.', 'Muradiye 12. Sokak', 38.653100, 27.357400, 'Normal', 'Çözüldü', '2026-10-15 09:30:00', '2026-10-16 10:00:00'),
-(8, 'KK-2026-0008', 6, 2, 2, 'Kaldırım taşları kırık', 'Kaldırımın yaklaşık 10 metrelik bölümünde taşlar kırılmış, yaşlılar için tehlikeli.', 'Alaybey Camii yanı', 38.619400, 27.436900, 'Düşük', 'Bekliyor', '2026-10-26 17:45:00', NULL),
+(6, 'KK-2026-0006', 7, 1, 7, 'Rögar kapağı yerinden çıkmış', 'Okulun önündeki rögar kapağı yerinden oynamış, araçlar geçerken ses çıkarıyor.', 'Okul önü', 38.627600, 27.388300, 'Yüksek', 'Çözüldü', '2026-10-22 08:45:00', '2026-10-22 13:10:00'),
+(7, 'KK-2026-0007', 5, 5, 6, 'Çöp konteyneri taşıyor', 'Konteyner üç gündür boşaltılmadı, etrafa koku yayılıyor.', 'Örnek Sokak, market yanı', 38.653100, 27.357400, 'Normal', 'Çözüldü', '2026-10-15 09:30:00', '2026-10-16 10:00:00'),
+(8, 'KK-2026-0008', 6, 2, 2, 'Kaldırım taşları kırık', 'Kaldırımın yaklaşık 10 metrelik bölümünde taşlar kırılmış, yaşlılar için tehlikeli.', 'Cami yanı', 38.619400, 27.436900, 'Düşük', 'Bekliyor', '2026-10-26 17:45:00', NULL),
 (9, 'KK-2026-0009', 7, 3, 8, 'Devrilmek üzere olan ağaç', 'Dün akşamki rüzgardan sonra ağaç evlerin tarafına doğru yattı.', 'Laleli Parkı kuzey girişi', 38.621900, 27.401500, 'Yüksek', 'Bekliyor', '2026-10-31 07:50:00', NULL),
-(10, 'KK-2026-0010', 5, 4, 9, 'Trafo yanında sarkan kablo', 'Trafonun yanındaki direkten kablo sarkıyor, yerden yaklaşık bir metre yukarıda.', 'Uncubozköy Sağlık Ocağı yanı', 38.609400, 27.397600, 'Acil', 'Bekliyor', '2026-10-31 09:15:00', NULL),
+(10, 'KK-2026-0010', 5, 4, 9, 'Trafo yanında sarkan kablo', 'Trafonun yanındaki direkten kablo sarkıyor, yerden yaklaşık bir metre yukarıda.', 'Sağlık ocağı yanı', 38.609400, 27.397600, 'Acil', 'Bekliyor', '2026-10-31 09:15:00', NULL),
 (11, 'KK-2026-0011', 6, 5, 3, 'Pazar sonrası temizlik yapılmadı', 'Pazar kurulan alan akşam temizlenmedi.', 'Anafartalar pazar yeri', 38.612300, 27.425400, 'Normal', 'İptal', '2026-10-12 18:00:00', NULL),
-(12, 'KK-2026-0012', 7, 2, 4, 'Yağmur sonrası yol çöktü', 'Şiddetli yağmurdan sonra yolun kenarı yaklaşık yarım metre çöktü.', 'Tevfikiye 5. Sokak', 38.610300, 27.433300, 'Yüksek', 'Çözüldü', '2026-10-10 16:20:00', '2026-10-12 11:45:00');
+(12, 'KK-2026-0012', 7, 2, 4, 'Yağmur sonrası yol çöktü', 'Şiddetli yağmurdan sonra yolun kenarı yaklaşık yarım metre çöktü.', 'Örnek Sokak, okul yanı', 38.610300, 27.433300, 'Yüksek', 'Çözüldü', '2026-10-10 16:20:00', '2026-10-12 11:45:00');
 
 INSERT INTO sevkler (ihbar_id, ekip_id, atayan_id, sevk_notu, cozum_notu, atanma_tarihi, tamamlanma_tarihi, tamamlandi) VALUES
 (1, 1, 2, 'Vana kapatılıp boru değişecek.', NULL, '2026-10-29 09:05:00', NULL, 0),
@@ -304,13 +304,13 @@ INSERT INTO yorumlar (ihbar_id, kullanici_id, metin, durum, tarih) VALUES
 (5, 7, 'Konteyner haftada iki kez boşaltılsa sorun kalmaz.', 'Onay Bekliyor', '2026-10-30 08:40:00');
 
 INSERT INTO calismalar (mahalle_id, baslik, aciklama, sorumlu_birim, baslangic, bitis, durum, ekleyen_id) VALUES
-(6, 'İçme suyu hattı yenileme', 'Atatürk Caddesi boyunca eski hat yenilenecek. Gündüz saatlerinde kesinti olabilir.', 'MASKİ', '2026-11-03', '2026-11-07', 'Planlandı', 2),
+(6, 'İçme suyu hattı yenileme', 'Ana cadde boyunca eski hat yenilenecek. Gündüz saatlerinde kesinti olabilir.', 'MASKİ', '2026-11-03', '2026-11-07', 'Planlandı', 2),
 (1, 'Park aydınlatma bakımı', 'Peker Parkı aydınlatma direkleri bakımdan geçirilecek.', 'Elektrik Birimi', '2026-10-30', '2026-11-01', 'Devam Ediyor', 2),
 (7, 'Kaldırım düzenleme', 'Güzelyurt Çarşısı kaldırımları yenileniyor.', 'Fen İşleri Müdürlüğü', '2026-10-20', '2026-10-27', 'Tamamlandı', 2),
 (9, 'Ağaç budama', 'Sağlık ocağı çevresindeki ağaçlar budanacak.', 'Park ve Bahçeler Müdürlüğü', '2026-11-05', '2026-11-05', 'Planlandı', 2);
 
 INSERT INTO acil_durumlar (ihbar_id, baslatan_id, baslik, mesaj, seviye, tarih) VALUES
-(1, 2, 'Ana boru patlağı', 'Muradiye Atatürk Caddesi su verilemiyor, ekip yolda.', 'Kritik', '2026-10-29 09:00:00');
+(1, 2, 'Ana boru patlağı', 'Muradiye ana caddeye su verilemiyor, ekip yolda.', 'Kritik', '2026-10-29 09:00:00');
 
 INSERT INTO iletisim_mesajlari (ad_soyad, eposta, konu, mesaj, okundu, tarih) VALUES
 ('Zeynep Arslan', 'zeynep@ornek.com', 'Öneri', 'İhbar açarken birden fazla fotoğraf eklenebilse güzel olur.', 0, '2026-10-25 21:10:00'),

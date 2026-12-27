@@ -26,9 +26,17 @@ if ($kullanici) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= e($sayfa_basligi) ?> | <?= SITE_ADI ?></title>
     <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/style.css?v=2">
 </head>
 <body>
+<?php if (YAYINDA): ?>
+    <script>
+        // Konum özelliği yalnızca https adresinde çalışır
+        if (location.protocol == 'http:') {
+            location.replace('https:' + location.href.substring(5));
+        }
+    </script>
+<?php endif; ?>
 <header class="ust-bar">
     <div class="kapsayici ust-bar-ic">
         <a href="index.php" class="logo">

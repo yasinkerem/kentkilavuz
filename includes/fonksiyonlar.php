@@ -154,10 +154,11 @@ function sayfa_linkleri($s)
 
 // ---------- Konum ----------
 
-// İş kuralı 1: koordinat Manisa sınırları içinde mi?
+// İş kuralı 1: koordinat Manisa merkez (Şehzadeler, Yunusemre) sınırları içinde mi?
+// Kutu İzmir'i içine almayacak kadar dar tutuldu. Aynı değerler harita.js dosyasında da var.
 function manisa_icinde_mi($enlem, $boylam)
 {
-    return $enlem >= 38.30 && $enlem <= 38.90 && $boylam >= 27.10 && $boylam <= 27.80;
+    return $enlem >= 38.50 && $enlem <= 38.80 && $boylam >= 27.25 && $boylam <= 27.60;
 }
 
 // İki nokta arasındaki mesafe (metre), Haversine formülü

@@ -1,6 +1,12 @@
 <?php
 require_once 'includes/baslangic.php';
 
+// Kod ekranda gösterildiği için yayında kapalıdır, yoksa herkes başkasının parolasını değiştirebilir
+if (YAYINDA) {
+    mesaj_ekle('bilgi', 'Şifre sıfırlama şu anda kapalıdır. Lütfen iletişim formundan bize yazın.');
+    yonlendir('giris.php');
+}
+
 if (giris_yapmis_mi()) {
     yonlendir('panel.php');
 }

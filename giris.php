@@ -77,9 +77,12 @@ require 'includes/header.php';
                 <button type="submit" class="buton buton-tam buton-buyuk">Giriş Yap</button>
             </form>
 
+            <?php if (!YAYINDA): ?>
             <p class="yetki-alt"><a href="sifremi_unuttum.php">Şifremi unuttum</a></p>
+            <?php endif; ?>
             <p class="yetki-alt">Hesabınız yok mu? <a href="kayit.php">Hemen kayıt olun</a></p>
 
+            <?php if (!YAYINDA): ?>
             <details class="test-hesaplar">
                 <summary>Test hesapları</summary>
                 <table>
@@ -89,6 +92,7 @@ require 'includes/header.php';
                     <tr><td>Vatandaş</td><td>murat@ornek.com</td><td>vatandas123</td></tr>
                 </table>
             </details>
+            <?php endif; ?>
         </div>
     </div>
 </div>

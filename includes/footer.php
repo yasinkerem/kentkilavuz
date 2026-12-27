@@ -29,6 +29,6 @@
         <div class="kapsayici">&copy; <?= date('Y') ?> <?= SITE_ADI ?> - BİL 2119 İnternet Programcılığı 2 Projesi</div>
     </div>
 </footer>
-<script src="assets/js/site.js"></script>
+<script src="assets/js/site.js?v=2"></script>
 </body>
 </html>

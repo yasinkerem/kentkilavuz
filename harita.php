@@ -143,6 +143,6 @@ require 'includes/header.php';
     var haritaIhbarlari = <?= json_encode($harita_verisi, JSON_UNESCAPED_UNICODE) ?>;
 </script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="assets/js/harita.js"></script>
+<script src="assets/js/harita.js?v=2"></script>
 
 <?php require 'includes/footer.php'; ?>

@@ -39,7 +39,7 @@ $son_sevk = count($sevkler) > 0 ? end($sevkler) : null;
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tutanak <?= e($ihbar['takip_no']) ?> | <?= SITE_ADI ?></title>
-    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/style.css?v=2">
 </head>
 <body class="tutanak-sayfa">
     <div class="tutanak-araclar">

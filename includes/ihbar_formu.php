@@ -68,7 +68,7 @@ $oncelikler = ['Düşük' => 'dusuk', 'Normal' => 'normal', 'Yüksek' => 'yuksek
 
         <div class="form-satir">
             <?php $mevcut_fotolar = $mevcut_fotolar ?? []; $kalan_hak = AZAMI_FOTO - count($mevcut_fotolar); ?>
-            <label for="foto">Fotoğraflar <small>(isteğe bağlı, en fazla <?= AZAMI_FOTO ?> adet, JPG/PNG/WEBP, her biri en fazla 2 MB)</small></label>
+            <label for="foto">Fotoğraflar <small>(isteğe bağlı, en fazla <?= AZAMI_FOTO ?> adet, JPG/PNG/WEBP, büyük fotoğraflar kendiliğinden küçültülür)</small></label>
             <?php foreach ($mevcut_fotolar as $mf): ?>
                 <div class="mevcut-foto">
                     <img src="<?= e($mf['yol']) ?>" alt="Mevcut fotoğraf">
@@ -77,9 +77,15 @@ $oncelikler = ['Düşük' => 'dusuk', 'Normal' => 'normal', 'Yüksek' => 'yuksek
             <?php endforeach; ?>
             <div class="dosya-alani">
                 <?= ikon('kamera', 28) ?>
-                <div>Sorunu gösteren fotoğrafları ekleyin (birden fazla seçebilirsiniz)</div>
-                <input type="file" id="foto" name="foto[]" multiple data-azami="<?= max($kalan_hak, 0) ?>" accept="image/jpeg,image/png,image/webp">
+                <div>Sorunu gösteren fotoğrafları ekleyin</div>
+                <input type="file" id="foto-kamera" class="gizli-dosya" accept="image/*" capture="environment">
+                <input type="file" id="foto" class="gizli-dosya" name="foto[]" multiple data-azami="<?= max($kalan_hak, 0) ?>" accept="image/jpeg,image/png,image/webp">
+                <div class="foto-dugmeleri">
+                    <label for="foto-kamera" class="buton"><?= ikon('kamera', 18) ?> Fotoğraf çek</label>
+                    <label for="foto" class="buton buton-gri">Galeriden seç</label>
+                </div>
                 <div id="foto-onizleme-listesi"></div>
+                <button type="button" id="foto-temizle" class="buton buton-gri buton-kucuk" hidden>Fotoğrafları kaldır</button>
             </div>
         </div>
     </div>

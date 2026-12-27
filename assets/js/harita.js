@@ -10,7 +10,7 @@ function altlikEkle(harita) {
 
 // Manisa sınırları (sunucudaki manisa_icinde_mi ile aynı değerler)
 function manisaIcindeMi(enlem, boylam) {
-    return enlem >= 38.30 && enlem <= 38.90 && boylam >= 27.10 && boylam <= 27.80;
+    return enlem >= 38.50 && enlem <= 38.80 && boylam >= 27.25 && boylam <= 27.60;
 }
 
 // ---------- İhbar formu: haritadan konum seçme ----------
@@ -22,7 +22,13 @@ if (document.getElementById('konum-secici')) {
     var isaret = null;
     altlikEkle(secimHaritasi);
 
+    // İğneyi koyar. Konum Manisa dışındaysa seçmez ve false döndürür.
     function isaretKoy(enlem, boylam) {
+        if (!manisaIcindeMi(enlem, boylam)) {
+            konumBilgi.textContent = 'Bu konum Manisa merkez dışında olduğu için seçilmedi. Haritadan Manisa içinde bir yere dokunun.';
+            konumBilgi.style.color = '#b91c1c';
+            return false;
+        }
         if (isaret) {
             isaret.setLatLng([enlem, boylam]);
         } else {
@@ -30,14 +36,66 @@ if (document.getElementById('konum-secici')) {
         }
         enlemKutusu.value = enlem.toFixed(6);
         boylamKutusu.value = boylam.toFixed(6);
+        konumBilgi.textContent = 'Seçilen konum: ' + enlemKutusu.value + ', ' + boylamKutusu.value;
+        konumBilgi.style.color = '#15803d';
+        return true;
+    }
 
-        if (manisaIcindeMi(enlem, boylam)) {
-            konumBilgi.textContent = 'Seçilen konum: ' + enlemKutusu.value + ', ' + boylamKutusu.value;
-            konumBilgi.style.color = '#15803d';
-        } else {
-            konumBilgi.textContent = 'Seçilen konum Manisa sınırları dışında, ihbar kaydedilmez.';
-            konumBilgi.style.color = '#b91c1c';
-        }
+    // Seçilen noktanın ilçe, mahalle ve sokağını forma yazar. Kullanıcı isterse değiştirebilir.
+    var adresKutusu = document.getElementById('adres');
+    var sonOtomatikAdres = '';
+    var adresSirasi = 0;
+    var adresBekleme = null;
+
+    // Adres servisi saniyede en fazla bir istek kabul eder. Art arda dokunulursa yalnızca sonuncusu sorulur.
+    function adresiDoldur(enlem, boylam) {
+        adresSirasi++;
+        clearTimeout(adresBekleme);
+        adresBekleme = setTimeout(function () {
+            adresiSor(enlem, boylam, adresSirasi);
+        }, 1000);
+    }
+
+    function adresiSor(enlem, boylam, sira) {
+        var sokak = '';
+        var mahalle = '';
+
+        // Sokak ve mahalle adı OpenStreetMap'in ücretsiz adres servisinden gelir
+        fetch('https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=18&accept-language=tr&lat=' + enlem + '&lon=' + boylam)
+            .then(function (cevap) { return cevap.json(); })
+            .then(function (bilgi) {
+                var adres = bilgi.address || {};
+                sokak = adres.road || '';
+                mahalle = adres.suburb || adres.neighbourhood || adres.village || '';
+            })
+            .catch(function () { /* Servis cevap vermezse yalnızca en yakın mahalle seçilir */ })
+            .then(function () {
+                var ad = mahalle.replace(' Mahallesi', '');
+                return fetch('api/konum.php?enlem=' + enlem + '&boylam=' + boylam + '&ad=' + encodeURIComponent(ad));
+            })
+            .then(function (cevap) { return cevap.json(); })
+            .then(function (sonuc) {
+                // Bu sırada başka bir yer seçildiyse eski cevap kullanılmaz
+                if (!sonuc || sira != adresSirasi) return;
+
+                document.getElementById('ilce').value = sonuc.ilce;
+                mahalleleriGetir(sonuc.id);
+
+                // Sistemde olmayan mahallenin adı kaybolmasın diye adrese yazılır
+                var listedeVar = mahalle == '' || mahalle == sonuc.ad + ' Mahallesi';
+                var yeniAdres = sokak;
+                if (!listedeVar) {
+                    yeniAdres = sokak ? mahalle + ', ' + sokak : mahalle;
+                    konumBilgi.textContent += '. ' + mahalle + ' listede yok, en yakın mahalle seçildi.';
+                }
+
+                // Kullanıcının kendi yazdığı adresin üzerine yazılmaz
+                if (yeniAdres && (adresKutusu.value == '' || adresKutusu.value == sonOtomatikAdres)) {
+                    adresKutusu.value = yeniAdres;
+                    sonOtomatikAdres = yeniAdres;
+                }
+            })
+            .catch(function () { /* Doldurulamazsa kullanıcı elle seçer */ });
     }
 
     // Düzenlemede ya da hatalı form dönüşünde önceki konumu göster
@@ -47,7 +105,43 @@ if (document.getElementById('konum-secici')) {
     }
 
     secimHaritasi.on('click', function (olay) {
-        isaretKoy(olay.latlng.lat, olay.latlng.lng);
+        if (isaretKoy(olay.latlng.lat, olay.latlng.lng)) {
+            adresiDoldur(olay.latlng.lat, olay.latlng.lng);
+        }
+    });
+
+    // "Konumumu kullan": telefonun konumunu alır, iğneyi oraya koyar.
+    // İzin verilmezse haritaya dokunarak seçme yine çalışır.
+    var konumDugmesi = document.getElementById('konum-bul');
+
+    function konumHatasi(metin) {
+        konumBilgi.textContent = metin + ' Haritaya dokunarak da seçebilirsiniz.';
+        konumBilgi.style.color = '#b91c1c';
+        konumDugmesi.disabled = false;
+    }
+
+    konumDugmesi.addEventListener('click', function () {
+        if (!navigator.geolocation) {
+            konumHatasi('Tarayıcınız konum özelliğini desteklemiyor.');
+            return;
+        }
+        konumDugmesi.disabled = true;
+        konumBilgi.textContent = 'Konumunuz alınıyor...';
+        konumBilgi.style.color = '';
+
+        navigator.geolocation.getCurrentPosition(function (sonuc) {
+            konumDugmesi.disabled = false;
+            if (isaretKoy(sonuc.coords.latitude, sonuc.coords.longitude)) {
+                secimHaritasi.setView([sonuc.coords.latitude, sonuc.coords.longitude], 17);
+                adresiDoldur(sonuc.coords.latitude, sonuc.coords.longitude);
+            }
+        }, function (hata) {
+            if (hata.code == 1) {
+                konumHatasi('Konum izni kapalı. Telefonun ayarlarından tarayıcıya konum izni verip sayfayı yenileyin.');
+            } else {
+                konumHatasi('Konumunuz bulunamadı. Telefonun konum özelliği açık mı?');
+            }
+        }, { enableHighAccuracy: true, timeout: 15000 });
     });
 
     // Mahalle seçilince harita o mahalleye yaklaşır

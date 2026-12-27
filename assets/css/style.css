@@ -768,3 +768,33 @@ input[type=color] { width: 60px; height: 40px; padding: 2px; border: 1px solid v
 .onay-kutu { border-left: 4px solid #f59e0b; }
 .etiket-onay { background: #fef3c7; color: #92400e; }
 .yorum-bekleyen { opacity: .75; border-left: 3px solid #f59e0b; padding-left: 10px; }
+
+/* Konum ve kamera düğmeleri */
+.konum-bul { margin-bottom: 10px; }
+.buton:disabled { opacity: .6; cursor: wait; }
+.buton[hidden] { display: none; }
+.foto-dugmeleri { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 10px; }
+.foto-dugmeleri label.buton { display: inline-flex; margin: 0; font-size: 15px; }
+#foto-temizle { margin-top: 10px; }
+/* Dosya kutusu gizlenir, yerine düğmeler görünür */
+.gizli-dosya { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
+
+/* Telefonda tablo satırları alt alta kart gibi görünür */
+@media (max-width: 600px) {
+    .tablo, .tablo tbody, .tablo tr, .tablo td { display: block; }
+    .tablo th { display: none; }
+    .tablo tr { padding: 12px 14px; border-bottom: 1px solid var(--cizgi); }
+    .tablo tr:first-child { padding: 0; border: 0; }
+    .tablo tr:last-child { border-bottom: 0; }
+    .tablo td, .tablo .sag { padding: 4px 0; border: 0; text-align: left; overflow-wrap: anywhere; }
+    .tablo td[data-baslik] { position: relative; padding-left: 100px; min-height: 32px; }
+    .tablo td[data-baslik]::before { content: attr(data-baslik); position: absolute; left: 0; width: 90px; color: var(--yazi-soluk); font-size: 13px; }
+    .tablo .islemler { justify-content: flex-start !important; }
+
+    .izgara > * { min-width: 0; }
+    .tutanak-araclar { padding: 0 12px; }
+    .tutanak { padding: 20px 14px; min-height: 0; }
+    .tutanak-antet { flex-wrap: wrap; }
+    .tutanak-no { margin-left: 0; text-align: left; }
+    .tutanak-tablo tr, .tutanak-tablo th, .tutanak-tablo td { display: block; width: auto; overflow-wrap: anywhere; }
+}
