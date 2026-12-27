@@ -135,6 +135,14 @@ $adim_durumu = $ihbar['durum'] == 'Çözüm Onayı Bekliyor' ? 'Çalışılıyor
 $simdiki_adim = array_search($adim_durumu, $adimlar);
 $fotolar = ihbar_fotolari($id);
 
+// Saha ekibinin yüklediği son çözüm fotoğrafı, ihbar fotoğrafının altında gösterilir
+$cozum_foto = null;
+foreach ($sevkler as $s) {
+    if ($s['tamamlandi'] && $s['kanit_foto'] && !$cozum_foto) {
+        $cozum_foto = $s['kanit_foto'];
+    }
+}
+
 $sayfa_basligi = $ihbar['takip_no'];
 $aktif_sayfa = $oturum['rol'] == 'vatandas' ? 'ihbarlarim' : 'ihbarlar';
 if ($baskasinin_ihbari) {
@@ -175,7 +183,12 @@ require 'includes/header.php';
                         <?php endforeach; ?>
                     </div>
                 <?php else: ?>
-                    <div class="foto-yok"><span><?= ikon('kamera', 22) ?> Fotoğraf eklenmemiş</span></div>
+                    <div class="foto-yok"><span><?= ikon('kamera', 22) ?> Bildiren kişi fotoğraf eklememiş</span></div>
+                <?php endif; ?>
+
+                <?php if ($cozum_foto): ?>
+                    <h3>Çözüm fotoğrafı</h3>
+                    <a href="<?= e($cozum_foto) ?>" target="_blank"><img src="<?= e($cozum_foto) ?>" alt="Çözüm fotoğrafı" class="detay-foto"></a>
                 <?php endif; ?>
 
                 <div class="ihbar-ozet-ust">

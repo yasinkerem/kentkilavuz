@@ -34,6 +34,16 @@ if ($ihbar && $ihbar['durum'] != 'İptal') {
     );
 }
 
+// Çözüm fotoğrafı, operatör çözümü onayladıktan sonra herkese gösterilir
+$cozum_foto = null;
+if ($ihbar && $ihbar['durum'] == 'Çözüldü') {
+    $cozum_foto = deger_getir(
+        "SELECT kanit_foto FROM sevkler WHERE ihbar_id = ? AND tamamlandi = 1 AND kanit_foto IS NOT NULL
+         ORDER BY tamamlanma_tarihi DESC LIMIT 1",
+        [$ihbar['id']]
+    );
+}
+
 // Durum çizelgesi için hangi adımda olduğumuzu buluyoruz
 $adimlar = ['Bekliyor', 'Ekip Yolda', 'Çalışılıyor', 'Çözüldü'];
 $simdiki_adim = $ihbar ? array_search($ihbar['durum'] == 'Çözüm Onayı Bekliyor' ? 'Çalışılıyor' : $ihbar['durum'], $adimlar) : false;
@@ -69,7 +79,11 @@ require 'includes/header.php';
                 <?php if ($ihbar['foto']): ?>
                     <img src="<?= e($ihbar['foto']) ?>" alt="İhbar fotoğrafı" class="detay-foto">
                 <?php else: ?>
-                    <div class="foto-yok"><span><?= ikon('kamera', 22) ?> Fotoğraf eklenmemiş</span></div>
+                    <div class="foto-yok"><span><?= ikon('kamera', 22) ?> Bildiren kişi fotoğraf eklememiş</span></div>
+                <?php endif; ?>
+                <?php if ($cozum_foto): ?>
+                    <h3>Çözüm fotoğrafı</h3>
+                    <img src="<?= e($cozum_foto) ?>" alt="Çözüm fotoğrafı" class="detay-foto">
                 <?php endif; ?>
             <?php endif; ?>
 
