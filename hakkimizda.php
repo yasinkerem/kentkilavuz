@@ -83,7 +83,7 @@ require 'includes/header.php';
         </div>
         <div class="izgara izgara-4">
             <div class="kart"><h3>PHP</h3><p style="margin:0;color:var(--yazi-soluk)">Sunucu tarafı, form işleme, oturum yönetimi</p></div>
-            <div class="kart"><h3>MySQL</h3><p style="margin:0;color:var(--yazi-soluk)">11 tablolu ilişkisel veritabanı</p></div>
+            <div class="kart"><h3>MySQL</h3><p style="margin:0;color:var(--yazi-soluk)">12 tablolu ilişkisel veritabanı</p></div>
             <div class="kart"><h3>HTML5</h3><p style="margin:0;color:var(--yazi-soluk)">Anlamsal sayfa yapısı ve formlar</p></div>
             <div class="kart"><h3>CSS3</h3><p style="margin:0;color:var(--yazi-soluk)">Grid/Flexbox düzen, mobil uyumlu tasarım</p></div>
         </div>
